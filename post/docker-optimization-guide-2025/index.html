@@ -1,0 +1,1753 @@
+<!doctype html><html lang=ja dir=ltr><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="Docker・コンテナ技術に関する5つの技術記事を統合。Windows最適化、バッチジョブ監視、Nginx統合、ECS/Fargate運用まで、2025年最新のDocker実践技術を包括的にまとめた運用ガイド"><meta name=keywords content="Docker最適化,コンテナ運用,パフォーマンス,監視,セキュリティ"><title>🐳 Docker最適化・運用ガイド - 2025年実践版</title><link rel=canonical href=https://firebird-techtalktech.com/post/docker-optimization-guide-2025/><link rel=stylesheet href=/scss/style.min.f2a3ea17cbda6a675c18fb7d7ce7e0cfb77aefaf19731cceee3adf2b74608f71.css><meta property='og:title' content="🐳 Docker最適化・運用ガイド - 2025年実践版"><meta property='og:description' content="Docker・コンテナ技術に関する5つの技術記事を統合。Windows最適化、バッチジョブ監視、Nginx統合、ECS/Fargate運用まで、2025年最新のDocker実践技術を包括的にまとめた運用ガイド"><meta property='og:url' content='https://firebird-techtalktech.com/post/docker-optimization-guide-2025/'><meta property='og:site_name' content='firebirdテックトーク'><meta property='og:type' content='article'><meta property='article:section' content='Post'><meta property='article:tag' content='Docker'><meta property='article:tag' content='コンテナ'><meta property='article:tag' content='DevOps'><meta property='article:tag' content='最適化'><meta property='article:tag' content='監視'><meta property='article:tag' content='セキュリティ'><meta property='article:published_time' content='2025-09-21T18:25:00+09:00'><meta property='article:modified_time' content='2025-09-21T18:25:00+09:00'><meta name=twitter:title content="🐳 Docker最適化・運用ガイド - 2025年実践版"><meta name=twitter:description content="Docker・コンテナ技術に関する5つの技術記事を統合。Windows最適化、バッチジョブ監視、Nginx統合、ECS/Fargate運用まで、2025年最新のDocker実践技術を包括的にまとめた運用ガイド"><link rel="shortcut icon" href=/images/favicon.png><script async src="https://www.googletagmanager.com/gtag/js?id=G-J8ND35KCZW"></script><script>var doNotTrack=!1,dnt=navigator.doNotTrack||window.doNotTrack||navigator.msDoNotTrack,doNotTrack=dnt=="1"||dnt=="yes";if(!doNotTrack){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-J8ND35KCZW")}</script><meta name=robots content="noindex, follow"><script type=application/ld+json>{"@context":"https://schema.org","@type":"WebSite","name":"firebirdテックトーク","url":"https:\/\/firebird-techtalktech.com\/","description":"技術ネタ、趣味や備忘録などを書いているブログです","publisher":{"@type":"Person","name":"パソコ","url":"https:\/\/firebird-techtalktech.com\/about/"},"potentialAction":{"@type":"SearchAction","target":"https:\/\/firebird-techtalktech.com\/search/?q={search_term_string}","query-input":"required name=search_term_string"}}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"Article","headline":"🐳 Docker最適化・運用ガイド - 2025年実践版","description":"Docker・コンテナ技術に関する5つの技術記事を統合。Windows最適化、バッチジョブ監視、Nginx統合、ECS\/Fargate運用まで、2025年最新のDocker実践技術を包括的にまとめた運用ガイド","author":{"@type":"Person","name":"パソコ"},"publisher":{"@type":"Person","name":"パソコ","url":"https:\/\/firebird-techtalktech.com\/about/"},"datePublished":"2025-09-21T18:25:00\u002b09:00","dateModified":"2025-09-21T18:25:00\u002b09:00","url":"https:\/\/firebird-techtalktech.com\/post\/docker-optimization-guide-2025\/","wordCount":"4773","keywords":["Docker","コンテナ","DevOps","最適化","監視","セキュリティ"]}</script><meta name=description content="Docker・コンテナ技術に関する5つの技術記事を統合。Windows最適化、バッチジョブ監視、Nginx統合、ECS/Fargate運用まで、2025年最新のDocker実践技術を包括的にまとめた運用ガイド"><meta property="og:site_name" content="firebirdテックトーク"><meta property="og:type" content="article"><meta name=google-adsense-account content="ca-pub-8563231513969804"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8563231513969804" crossorigin=anonymous></script></head><body class=article-page><script>(function(){const e="StackColorScheme";localStorage.getItem(e)||localStorage.setItem(e,"auto")})()</script><script>(function(){const t="StackColorScheme",e=localStorage.getItem(t),n=window.matchMedia("(prefers-color-scheme: dark)").matches===!0;e=="dark"||e==="auto"&&n?document.documentElement.dataset.scheme="dark":document.documentElement.dataset.scheme="light"})()</script><header class=site-header><div class=header-container><div class=header-brand><div class=header-logo><a href=/><img src=/img/avatar_hu_a0ba8d8f561b44d4.png width=40 height=40 class=header-logo-img loading=lazy alt=Avatar></a></div><div class=header-title><h1 class=site-title><a href=/>firebirdテックトーク</a></h1><div class=site-tagline>技術ネタ、趣味や備忘録などを書いているブログです</div></div></div><div class=header-search><form class=search-form action=/search/ method=get><div class=search-wrapper><input type=text name=keyword placeholder=記事を検索... class=search-input autocomplete=off>
+<button type=submit class=search-button>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button></div></form></div><nav class=header-nav><ul class=nav-menu><li class=nav-item><a href=/ class=nav-link>ホーム</a></li><li class=nav-item><a href=/tags/author-created/ class=nav-link>マイブログ</a></li><li class=nav-item><a href=/categories/%E6%97%85%E8%A1%8C%E8%A8%98/ class=nav-link>旅行記</a></li><li class=nav-item><a href=/tools/ class=nav-link>ツール</a></li><li class=nav-item><a href=/tags/ class=nav-link>タグ一覧</a></li></ul></nav><button class=mobile-menu-toggle type=button aria-label=メニューを開く>
+<span class=hamburger></span>
+<span class=hamburger></span>
+<span class=hamburger></span></button></div></header><style>.site-header{background:var(--card-background);border-bottom:1px solid var(--card-separator-color);position:sticky;top:0;z-index:1000;box-shadow:0 2px 8px rgba(0,0,0,.1)}.header-container{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}.header-brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.header-logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover}.header-title{display:flex;flex-direction:column;min-width:0}.site-title{margin:0;font-size:1.3em;font-weight:700;line-height:1}.site-title a{color:var(--card-text-color-main);text-decoration:none;transition:color .2s}.site-title a:hover{color:var(--accent-color)}.site-tagline{font-size:.8em;color:var(--card-text-color-secondary);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header-search{flex:1;max-width:400px;margin:0 20px}.search-form{width:100%}.search-wrapper{position:relative;display:flex;align-items:center}.search-input{width:100%;padding:8px 40px 8px 12px;border:1px solid var(--card-separator-color);border-radius:20px;background:var(--body-background);color:var(--card-text-color-main);font-size:.9em;transition:all .2s}.search-input:focus{outline:none;border-color:var(--accent-color);box-shadow:0 0 0 2px var(--accent-color-light)}.search-button{position:absolute;right:8px;background:0 0;border:none;padding:4px;color:var(--card-text-color-tertiary);cursor:pointer;transition:color .2s}.search-button:hover{color:var(--accent-color)}.header-nav{flex-shrink:0}.nav-menu{display:flex;list-style:none;margin:0;padding:0;gap:20px}.nav-item{margin:0}.nav-link{color:var(--card-text-color-main);text-decoration:none;font-weight:500;font-size:.9em;transition:color .2s;white-space:nowrap}.nav-link:hover{color:var(--accent-color)}.mobile-menu-toggle{display:none;flex-direction:column;gap:3px;background:0 0;border:none;padding:8px;cursor:pointer}.hamburger{width:20px;height:2px;background:var(--card-text-color-main);transition:all .3s}@media(max-width:768px){.header-container{padding:0 15px;height:56px}.header-search{order:3;flex:1;margin:0;max-width:none}.header-nav{display:none}.mobile-menu-toggle{display:flex;order:2}.site-tagline{display:none}.site-title{font-size:1.1em}}@media(max-width:480px){.header-container{gap:10px}.header-brand{gap:8px}.header-logo-img{width:32px;height:32px}.site-title{font-size:1em}}</style><div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky"><button class="hamburger hamburger--spin" type=button id=toggle-menu aria-label=メニューを開く・閉じる>
+<span class=hamburger-box><span class=hamburger-inner></span></span></button><div class=media-sidebar-content></div></aside><style>.left-sidebar-widgets{margin-top:10px;padding:15px}.left-sidebar-widgets .popular-tags-widget{margin-bottom:0}.left-sidebar-widgets .popular-tags-widget .widget-title{font-size:1rem;margin-bottom:15px;color:var(--accent-color);border-bottom:2px solid var(--accent-color);padding-bottom:8px}.media-sidebar-content{margin-top:10px;padding-top:10px}.media-sidebar-content .widget{margin-bottom:20px;padding:12px;background:var(--body-background);border-radius:6px;border:1px solid var(--card-separator-color)}.media-sidebar-content .widget .widget-title{font-size:.95em;margin-bottom:12px;color:var(--accent-color);border-bottom:1px solid var(--accent-color);padding-bottom:6px}.media-sidebar-content .topic-section{margin-bottom:15px}.media-sidebar-content .media-section{margin-bottom:15px;padding-bottom:12px}.media-sidebar-content .topic-title,.media-sidebar-content .media-title{font-size:.9em;margin-bottom:8px}.media-sidebar-content .topic-item,.media-sidebar-content .featured-item{margin-bottom:8px;padding:6px}.media-sidebar-content .trend-tag,.media-sidebar-content .guide-item,.media-sidebar-content .topic-category{padding:6px 8px}.media-sidebar-content .breaking-item{padding:8px}.media-sidebar-content .pickup-item{padding:8px}@media(max-width:1024px){.media-sidebar-content{display:none}}@media(min-width:1024px){.left-sidebar{width:300px;min-width:300px}}</style><aside class="sidebar right-sidebar sticky"><section class="widget ad-widget"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M10 14a3.5 3.5.0 005 0l4-4a3.5 3.5.0 00-5-5l-.5.5"/><path d="M14 10a3.5 3.5.0 00-5 0l-4 4a3.5 3.5.0 005 5l.5-.5"/></svg></div><h2 class="widget-title section-title">スポンサーリンク</h2><div class=widget-content><div class="ad-container ad-sidebar"><script type=text/javascript>(function(e,t,n,s,o,i,a){e.MoshimoAffiliateObject=o,e[o]=e[o]||function(){arguments.currentScript=t.currentScript||t.scripts[t.scripts.length-2],(e[o].q=e[o].q||[]).push(arguments)},t.getElementById(o)||(i=t.createElement(n),i.src=s,i.id=o,a=t.getElementsByTagName("body")[0],a.appendChild(i))})(window,document,"script","//dn.msmstatic.com/site/cardlink/bundle.js?20220329","msmaflink"),msmaflink({n:"GitHub実践入門 ～Pull Requestによる開発の変革 Pull　Requestによる開発の変革 （WEB+DB PRESS plus） [ 大塚弘記 ]",b:"",t:"",d:"https://thumbnail.image.rakuten.co.jp",c_p:"",p:["/@0_mall/book/cabinet/3666/9784774163666.jpg"],u:{u:"https://item.rakuten.co.jp/book/12688220/",t:"rakuten",r_v:""},v:"2.1",b_l:[{id:1,u_tx:"楽天市場で見る",u_bc:"#f76956",u_url:"https://item.rakuten.co.jp/book/12688220/",a_id:5207614,p_id:54,pl_id:27059,pc_id:54,s_n:"rakuten",u_so:1},{id:2,u_tx:"Amazonで見る",u_bc:"#f79256",u_url:"https://www.amazon.co.jp/s/ref=nb_sb_noss_1?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&url=search-alias%3Daps&field-keywords=GitHub%E5%AE%9F%E8%B7%B5%E5%85%A5%E9%96%80%20%EF%BD%9EPull%20Request%E3%81%AB%E3%82%88%E3%82%8B%E9%96%8B%E7%99%BA%E3%81%AE%E5%A4%89%E9%9D%A9%20Pull%E3%80%80Request%E3%81%AB%E3%82%88%E3%82%8B%E9%96%8B%E7%99%BA%E3%81%AE%E5%A4%89%E9%9D%A9%20%EF%BC%88WEB%2BDB%20PRESS%20plus%EF%BC%89%20%5B%20%E5%A4%A7%E5%A1%9A%E5%BC%98%E8%A8%98%20%5D",a_id:5297041,p_id:170,pl_id:27060,pc_id:185,s_n:"amazon",u_so:2}],eid:"e0kiA",s:"s"})</script><div id=msmaflink-e0kiA>リンク</div></div></div></section><style>.ad-widget{margin-bottom:8px;padding:0}.ad-widget .widget-icon{margin-bottom:4px;display:none}.ad-widget .widget-title{margin-bottom:6px;font-size:.8em;text-align:center}.ad-container{display:flex;justify-content:center;align-items:center;min-height:auto;padding:0;margin:0}.ad-sidebar{width:100%;max-width:320px;margin:0 auto;line-height:0}.ad-sidebar img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0;padding:0}@media(max-width:768px){.ad-container{max-width:100%}.ad-sidebar{max-width:100%}}[data-scheme=dark] .ad-placeholder{background:var(--card-background)!important;border-color:var(--card-separator-color)!important;color:var(--card-text-color-secondary)!important}</style><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目次</h2><div class=widget--toc><nav id=TableOfContents><ol><li><a href=#-docker超高速化windows開発環境編>🚀 Docker超高速化：Windows開発環境編</a><ol><li><a href=#windows環境でのdocker最適化戦略>Windows環境でのDocker最適化戦略</a><ol><li><a href=#1-wsl2設定の徹底最適化>1. WSL2設定の徹底最適化</a></li><li><a href=#2-docker-desktop設定最適化>2. Docker Desktop設定最適化</a></li><li><a href=#3-高速ビルドのためのdockerfile最適化>3. 高速ビルドのためのDockerfile最適化</a></li><li><a href=#4-開発時の高速化テクニック>4. 開発時の高速化テクニック</a></li></ol></li></ol></li><li><a href=#-バッチジョブ監視new-relic-apm活用>📊 バッチジョブ監視：New Relic APM活用</a><ol><li><a href=#短命コンテナの効果的監視戦略>短命コンテナの効果的監視戦略</a><ol><li><a href=#1-バッチジョブ用監視エージェント設定>1. バッチジョブ用監視エージェント設定</a></li><li><a href=#2-dockerfile-での監視統合>2. Dockerfile での監視統合</a></li><li><a href=#3-kubernetes環境での監視>3. Kubernetes環境での監視</a></li><li><a href=#4-監視ダッシュボードアラート設定>4. 監視ダッシュボード・アラート設定</a></li></ol></li></ol></li><li><a href=#-nginxwebサーバー統合>🌐 Nginx・Webサーバー統合</a><ol><li><a href=#nginx基礎からコンテナ最適化まで>Nginx基礎からコンテナ最適化まで</a><ol><li><a href=#1-高性能nginx設定>1. 高性能Nginx設定</a></li><li><a href=#2-マルチステージビルドによるnginx最適化>2. マルチステージビルドによるNginx最適化</a></li><li><a href=#3-docker-compose-での統合運用>3. Docker Compose での統合運用</a></li></ol></li></ol></li><li><a href=#-aws-ecsfargate運用>☁️ AWS ECS・Fargate運用</a><ol><li><a href=#閉域vpc環境でのコンテナ運用>閉域VPC環境でのコンテナ運用</a><ol><li><a href=#1-閉域vpc設計>1. 閉域VPC設計</a></li><li><a href=#2-fargate-タスク定義>2. Fargate タスク定義</a></li><li><a href=#3-terraform-による-infrastructure-as-code>3. Terraform による Infrastructure as Code</a></li></ol></li></ol></li><li><a href=#-セキュリティベストプラクティス>🔒 セキュリティ・ベストプラクティス</a><ol><li><a href=#コンテナセキュリティの実装>コンテナセキュリティの実装</a><ol><li><a href=#1-イメージセキュリティ>1. イメージセキュリティ</a></li><li><a href=#2-ランタイムセキュリティ監視>2. ランタイムセキュリティ監視</a></li><li><a href=#3-network-policy設定kubernetes環境>3. Network Policy設定（Kubernetes環境）</a></li></ol></li></ol></li><li><a href=#-まとめ運用指針>🎯 まとめ・運用指針</a><ol><li><a href=#2025年docker運用の成功要因>2025年Docker運用の成功要因</a></li><li><a href=#今後の技術トレンド>今後の技術トレンド</a></li></ol></li></ol></nav></div></section><section class="widget tagCloud"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">カテゴリ</h2><div class=tagCloud-tags><a href=/categories/%E3%83%9E%E3%82%A4%E3%83%96%E3%83%AD%E3%82%B0/ class=font_size_125>マイブログ
+</a><a href=/categories/%E6%97%85%E8%A1%8C%E8%A8%98/ class=font_size_52>旅行記
+</a><a href=/categories/%E3%83%84%E3%83%BC%E3%83%AB/ class=font_size_13>ツール
+</a><a href=/categories/technology-strategy/ class=font_size_1>Technology Strategy</a></div></section></aside><main class="main full-width"><article class=main-article><header class=article-header><div class=article-details><header class=article-category><a href=/categories/%E3%83%9E%E3%82%A4%E3%83%96%E3%83%AD%E3%82%B0/>マイブログ</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/post/docker-optimization-guide-2025/>🐳 Docker最適化・運用ガイド - 2025年実践版</a></h2></div><footer class=article-time><div><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published>2025年9月21日</time></div><div><svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>読了時間: 10分</time></div></footer></div></header><section class=article-content><div class="pasoko-bubble pasoko-left pasoko-auto"><div class=pasoko-character><img src=/images/pasoko_2.png alt=パソコ（ブログアシスタント） loading=lazy>
+<span class=pasoko-name>パソコ</span></div><div class=pasoko-speech><p>パソコだよ！今日も一緒に学んでいこう！</p></div></div><p>2025年のDocker・コンテナ技術における最適化と運用のベストプラクティスを総合的にまとめた実践ガイドです。Windows環境の高速化、バッチジョブ監視、Nginx統合、ECS/Fargate運用、セキュリティ対策まで、現代のコンテナ運用に必要な知識を体系的に整理しました。</p><h2 id=-docker超高速化windows開発環境編>🚀 Docker超高速化：Windows開発環境編</h2><h3 id=windows環境でのdocker最適化戦略>Windows環境でのDocker最適化戦略</h3><p><strong>2025年Windows Docker開発の課題：</strong></p><ul><li>WSL2のI/O性能問題</li><li>ボリュームマウントの遅延</li><li>メモリ・CPU使用率の最適化不足</li></ul><p><strong>包括的最適化アプローチ：</strong></p><h4 id=1-wsl2設定の徹底最適化>1. WSL2設定の徹底最適化</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c># .wslconfig ファイルの推奨設定（%USERPROFILE%\.wslconfig）</span>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=no>wsl2</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=n>memory</span><span class=p>=</span><span class=mf>8</span><span class=p>GB</span>
+</span></span><span class=line><span class=cl><span class=n>processors</span><span class=p>=</span><span class=mf>4</span>
+</span></span><span class=line><span class=cl><span class=n>localhostForwarding</span><span class=p>=</span><span class=n>true</span>
+</span></span><span class=line><span class=cl><span class=n>vmIdleTimeout</span><span class=p>=</span><span class=mf>60000</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># swap を無効化（開発環境のみ）</span>
+</span></span><span class=line><span class=cl><span class=n>swap</span><span class=p>=</span><span class=mf>0</span>
+</span></span><span class=line><span class=cl><span class=n>swapFile</span><span class=p>=</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 実験的機能の有効化</span>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=no>experimental</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=n>sparseVhd</span><span class=p>=</span><span class=n>true</span>
+</span></span><span class=line><span class=cl><span class=n>autoMemoryReclaim</span><span class=p>=</span><span class=n>dropcache</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=2-docker-desktop設定最適化>2. Docker Desktop設定最適化</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-json data-lang=json><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;builder&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&#34;gc&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;enabled&#34;</span><span class=p>:</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;defaultKeepStorage&#34;</span><span class=p>:</span> <span class=s2>&#34;20GB&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;experimental&#34;</span><span class=p>:</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;features&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&#34;buildkit&#34;</span><span class=p>:</span> <span class=kc>true</span>
+</span></span><span class=line><span class=cl>  <span class=p>},</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;resourcesSettings&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&#34;cpus&#34;</span><span class=p>:</span> <span class=mi>4</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&#34;memory&#34;</span><span class=p>:</span> <span class=mi>8192</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=nt>&#34;disk&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;size&#34;</span><span class=p>:</span> <span class=mi>100</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=3-高速ビルドのためのdockerfile最適化>3. 高速ビルドのためのDockerfile最適化</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># マルチステージビルドによる最適化</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>node:18-alpine</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>deps</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 依存関係のみ先にコピー（キャッシュ効率化）</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> package*.json ./<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> npm ci --only<span class=o>=</span>production <span class=o>&amp;&amp;</span> npm cache clean --force<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>node:18-alpine</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>builder</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> package*.json ./<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> npm ci<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> . .<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> npm run build<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>node:18-alpine</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>runner</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>ENV</span> NODE_ENV production<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 必要最小限のファイルのみコピー</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>deps /app/node_modules ./node_modules<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>builder /app/dist ./dist<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>builder /app/public ./public<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># セキュリティ強化</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> addgroup --system --gid <span class=m>1001</span> nodejs<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> adduser --system --uid <span class=m>1001</span> nextjs<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>USER</span><span class=w> </span><span class=s>nextjs</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>3000</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>CMD</span> <span class=p>[</span><span class=s2>&#34;npm&#34;</span><span class=p>,</span> <span class=s2>&#34;start&#34;</span><span class=p>]</span><span class=err>
+</span></span></span></code></pre></td></tr></table></div></div><h4 id=4-開発時の高速化テクニック>4. 開発時の高速化テクニック</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=c># docker-compose.dev.yml</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>version</span><span class=p>:</span><span class=w> </span><span class=s1>&#39;3.8&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>services</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>app</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>build</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>context</span><span class=p>:</span><span class=w> </span><span class=l>.</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>target</span><span class=p>:</span><span class=w> </span><span class=l>development</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>volumes</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=c># バインドマウント最適化</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>.:/app:cached</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>/app/node_modules</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=c># 名前付きボリュームでキャッシュ</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>node_modules_cache:/app/node_modules</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>environment</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>CHOKIDAR_USEPOLLING=false</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>WATCHPACK_POLLING=false</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>volumes</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>node_modules_cache</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>driver</span><span class=p>:</span><span class=w> </span><span class=l>local</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><p><strong>パフォーマンス測定・監視：</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl><span class=cp>#!/bin/bash
+</span></span></span><span class=line><span class=cl><span class=c1># Docker性能測定スクリプト</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>echo</span> <span class=s2>&#34;=== Docker Build Performance Test ===&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># ビルド時間測定</span>
+</span></span><span class=line><span class=cl><span class=nb>time</span> docker build --no-cache -t test-app .
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># イメージサイズ確認</span>
+</span></span><span class=line><span class=cl>docker images test-app --format <span class=s2>&#34;table {{.Size}}\t{{.CreatedAt}}&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># コンテナリソース使用量</span>
+</span></span><span class=line><span class=cl>docker stats --no-stream
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># レイヤーサイズ分析</span>
+</span></span><span class=line><span class=cl>docker <span class=nb>history</span> test-app --format <span class=s2>&#34;table {{.Size}}\t{{.CreatedBy}}&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><hr><h2 id=-バッチジョブ監視new-relic-apm活用>📊 バッチジョブ監視：New Relic APM活用</h2><h3 id=短命コンテナの効果的監視戦略>短命コンテナの効果的監視戦略</h3><p><strong>バッチジョブ監視の課題：</strong></p><ul><li>実行時間が短く従来監視では捕捉困難</li><li>エラー発生時の詳細な原因分析が困難</li><li>リソース使用パターンの可視化不足</li></ul><p><strong>New Relic APMによる包括的監視実装：</strong></p><h4 id=1-バッチジョブ用監視エージェント設定>1. バッチジョブ用監視エージェント設定</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span><span class=lnt>64
+</span><span class=lnt>65
+</span><span class=lnt>66
+</span><span class=lnt>67
+</span><span class=lnt>68
+</span><span class=lnt>69
+</span><span class=lnt>70
+</span><span class=lnt>71
+</span><span class=lnt>72
+</span><span class=lnt>73
+</span><span class=lnt>74
+</span><span class=lnt>75
+</span><span class=lnt>76
+</span><span class=lnt>77
+</span><span class=lnt>78
+</span><span class=lnt>79
+</span><span class=lnt>80
+</span><span class=lnt>81
+</span><span class=lnt>82
+</span><span class=lnt>83
+</span><span class=lnt>84
+</span><span class=lnt>85
+</span><span class=lnt>86
+</span><span class=lnt>87
+</span><span class=lnt>88
+</span><span class=lnt>89
+</span><span class=lnt>90
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=c1># batch_job_monitor.py</span>
+</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>newrelic.agent</span>
+</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>time</span>
+</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>logging</span>
+</span></span><span class=line><span class=cl><span class=kn>from</span> <span class=nn>datetime</span> <span class=kn>import</span> <span class=n>datetime</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>BatchJobMonitor</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=c1># New Relic 初期化</span>
+</span></span><span class=line><span class=cl>        <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>initialize</span><span class=p>(</span><span class=s1>&#39;newrelic.ini&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>logger</span> <span class=o>=</span> <span class=n>logging</span><span class=o>.</span><span class=n>getLogger</span><span class=p>(</span><span class=vm>__name__</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=nd>@newrelic.agent.background_task</span><span class=p>(</span><span class=n>name</span><span class=o>=</span><span class=s1>&#39;batch-data-processing&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>process_data_batch</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>batch_id</span><span class=p>,</span> <span class=n>data_source</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;データ処理バッチジョブ&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># カスタムメトリクス記録開始</span>
+</span></span><span class=line><span class=cl>        <span class=n>start_time</span> <span class=o>=</span> <span class=n>time</span><span class=o>.</span><span class=n>time</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=c1># カスタム属性設定</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>add_custom_attribute</span><span class=p>(</span><span class=s1>&#39;batch_id&#39;</span><span class=p>,</span> <span class=n>batch_id</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>add_custom_attribute</span><span class=p>(</span><span class=s1>&#39;data_source&#39;</span><span class=p>,</span> <span class=n>data_source</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>add_custom_attribute</span><span class=p>(</span><span class=s1>&#39;job_type&#39;</span><span class=p>,</span> <span class=s1>&#39;data_processing&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># 処理実行</span>
+</span></span><span class=line><span class=cl>            <span class=n>result</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>_execute_processing</span><span class=p>(</span><span class=n>data_source</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># 成功メトリクス記録</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>record_custom_metric</span><span class=p>(</span><span class=s1>&#39;Custom/BatchJob/ProcessedRecords&#39;</span><span class=p>,</span> <span class=n>result</span><span class=p>[</span><span class=s1>&#39;processed_count&#39;</span><span class=p>])</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>record_custom_metric</span><span class=p>(</span><span class=s1>&#39;Custom/BatchJob/SuccessRate&#39;</span><span class=p>,</span> <span class=n>result</span><span class=p>[</span><span class=s1>&#39;success_rate&#39;</span><span class=p>])</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=n>result</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>        <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=c1># エラー詳細記録</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>record_exception</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>add_custom_attribute</span><span class=p>(</span><span class=s1>&#39;error_type&#39;</span><span class=p>,</span> <span class=nb>type</span><span class=p>(</span><span class=n>e</span><span class=p>)</span><span class=o>.</span><span class=vm>__name__</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>add_custom_attribute</span><span class=p>(</span><span class=s1>&#39;error_message&#39;</span><span class=p>,</span> <span class=nb>str</span><span class=p>(</span><span class=n>e</span><span class=p>))</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=k>raise</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=k>finally</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=c1># 実行時間記録</span>
+</span></span><span class=line><span class=cl>            <span class=n>execution_time</span> <span class=o>=</span> <span class=n>time</span><span class=o>.</span><span class=n>time</span><span class=p>()</span> <span class=o>-</span> <span class=n>start_time</span>
+</span></span><span class=line><span class=cl>            <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>record_custom_metric</span><span class=p>(</span><span class=s1>&#39;Custom/BatchJob/ExecutionTime&#39;</span><span class=p>,</span> <span class=n>execution_time</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>_execute_processing</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>data_source</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;実際のデータ処理ロジック&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># データベース操作の監視</span>
+</span></span><span class=line><span class=cl>        <span class=k>with</span> <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>DatabaseTrace</span><span class=p>(</span><span class=s1>&#39;PostgreSQL&#39;</span><span class=p>,</span> <span class=s1>&#39;SELECT&#39;</span><span class=p>,</span> <span class=s1>&#39;batch_data&#39;</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>            <span class=n>raw_data</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>fetch_batch_data</span><span class=p>(</span><span class=n>data_source</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># 外部API呼び出しの監視</span>
+</span></span><span class=line><span class=cl>        <span class=k>with</span> <span class=n>newrelic</span><span class=o>.</span><span class=n>agent</span><span class=o>.</span><span class=n>ExternalTrace</span><span class=p>(</span><span class=s1>&#39;external_service&#39;</span><span class=p>,</span> <span class=s1>&#39;http://api.example.com&#39;</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>            <span class=n>enriched_data</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>enrich_data</span><span class=p>(</span><span class=n>raw_data</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># 処理結果の返却</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;processed_count&#39;</span><span class=p>:</span> <span class=nb>len</span><span class=p>(</span><span class=n>enriched_data</span><span class=p>),</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;success_rate&#39;</span><span class=p>:</span> <span class=mf>0.95</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;batch_size&#39;</span><span class=p>:</span> <span class=nb>len</span><span class=p>(</span><span class=n>raw_data</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># Docker化されたバッチジョブ</span>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>DockerizedBatchRunner</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>monitor</span> <span class=o>=</span> <span class=n>BatchJobMonitor</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>run_containerized_job</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>job_config</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;コンテナ化されたジョブの実行&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=n>container_id</span> <span class=o>=</span> <span class=kc>None</span>
+</span></span><span class=line><span class=cl>        <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=c1># コンテナ起動と監視</span>
+</span></span><span class=line><span class=cl>            <span class=n>container_id</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>start_monitored_container</span><span class=p>(</span><span class=n>job_config</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># ジョブ実行状況をリアルタイム監視</span>
+</span></span><span class=line><span class=cl>            <span class=bp>self</span><span class=o>.</span><span class=n>monitor_container_execution</span><span class=p>(</span><span class=n>container_id</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># 結果収集</span>
+</span></span><span class=line><span class=cl>            <span class=n>result</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>collect_job_results</span><span class=p>(</span><span class=n>container_id</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=n>result</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>        <span class=k>finally</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=c1># コンテナクリーンアップ</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=n>container_id</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>                <span class=bp>self</span><span class=o>.</span><span class=n>cleanup_container</span><span class=p>(</span><span class=n>container_id</span><span class=p>)</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=2-dockerfile-での監視統合>2. Dockerfile での監視統合</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>python:3.11-slim</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># New Relic エージェントインストール</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> pip install newrelic<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 設定ファイルコピー</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> newrelic.ini /app/<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> batch_job_monitor.py /app/<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 環境変数設定</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>ENV</span> <span class=nv>NEW_RELIC_CONFIG_FILE</span><span class=o>=</span>/app/newrelic.ini<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>ENV</span> <span class=nv>NEW_RELIC_ENVIRONMENT</span><span class=o>=</span>production
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># バッチジョブ実行</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>CMD</span> <span class=p>[</span><span class=s2>&#34;newrelic-admin&#34;</span><span class=p>,</span> <span class=s2>&#34;run-program&#34;</span><span class=p>,</span> <span class=s2>&#34;python&#34;</span><span class=p>,</span> <span class=s2>&#34;batch_job.py&#34;</span><span class=p>]</span><span class=err>
+</span></span></span></code></pre></td></tr></table></div></div><h4 id=3-kubernetes環境での監視>3. Kubernetes環境での監視</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=c># k8s-batch-job.yaml</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>apiVersion</span><span class=p>:</span><span class=w> </span><span class=l>batch/v1</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>kind</span><span class=p>:</span><span class=w> </span><span class=l>Job</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>metadata</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>monitored-batch-job</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>labels</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>app</span><span class=p>:</span><span class=w> </span><span class=l>batch-processor</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>monitoring</span><span class=p>:</span><span class=w> </span><span class=l>newrelic</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>spec</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>template</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>metadata</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>annotations</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>newrelic.com/scrape</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;true&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>spec</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>containers</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>batch-processor</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>image</span><span class=p>:</span><span class=w> </span><span class=l>batch-app:latest</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>env</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>NEW_RELIC_LICENSE_KEY</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>valueFrom</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>secretKeyRef</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>              </span><span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>newrelic-secret</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>              </span><span class=nt>key</span><span class=p>:</span><span class=w> </span><span class=l>license-key</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span>- <span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>NEW_RELIC_APP_NAME</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>value</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;Batch-Job-Processor&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>resources</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>requests</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>memory</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;256Mi&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>cpu</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;250m&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>limits</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>memory</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;512Mi&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nt>cpu</span><span class=p>:</span><span class=w> </span><span class=s2>&#34;500m&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>restartPolicy</span><span class=p>:</span><span class=w> </span><span class=l>Never</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>backoffLimit</span><span class=p>:</span><span class=w> </span><span class=m>3</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><h4 id=4-監視ダッシュボードアラート設定>4. 監視ダッシュボード・アラート設定</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=c1># カスタムダッシュボード設定</span>
+</span></span><span class=line><span class=cl><span class=n>dashboard_config</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;dashboard&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;title&#34;</span><span class=p>:</span> <span class=s2>&#34;Docker Batch Jobs Monitoring&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;widgets&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;title&#34;</span><span class=p>:</span> <span class=s2>&#34;Batch Job Execution Time&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;nrql&#34;</span><span class=p>:</span> <span class=s2>&#34;SELECT average(Custom/BatchJob/ExecutionTime) FROM Metric FACET batch_id TIMESERIES&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=p>},</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;title&#34;</span><span class=p>:</span> <span class=s2>&#34;Success Rate&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;nrql&#34;</span><span class=p>:</span> <span class=s2>&#34;SELECT average(Custom/BatchJob/SuccessRate) FROM Metric TIMESERIES&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=p>},</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;title&#34;</span><span class=p>:</span> <span class=s2>&#34;Error Rate by Type&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;nrql&#34;</span><span class=p>:</span> <span class=s2>&#34;SELECT count(*) FROM TransactionError FACET error.class TIMESERIES&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=p>},</span>
+</span></span><span class=line><span class=cl>            <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;title&#34;</span><span class=p>:</span> <span class=s2>&#34;Container Resource Usage&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                <span class=s2>&#34;nrql&#34;</span><span class=p>:</span> <span class=s2>&#34;SELECT average(container.cpuPercent), average(container.memoryUsageBytes) FROM Metric TIMESERIES&#34;</span>
+</span></span><span class=line><span class=cl>            <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>]</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># アラート設定</span>
+</span></span><span class=line><span class=cl><span class=n>alert_conditions</span> <span class=o>=</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;Batch Job Failure Rate High&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;condition&#34;</span><span class=p>:</span> <span class=s2>&#34;SELECT percentage(count(*), WHERE error IS true) FROM Transaction WHERE appName = &#39;Batch-Job-Processor&#39;&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;threshold&#34;</span><span class=p>:</span> <span class=mi>10</span><span class=p>,</span>  <span class=c1># 10%以上の失敗率でアラート</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;duration&#34;</span><span class=p>:</span> <span class=mi>300</span>   <span class=c1># 5分間</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;Batch Job Execution Time Anomaly&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;condition&#34;</span><span class=p>:</span> <span class=s2>&#34;SELECT average(duration) FROM Transaction WHERE transactionType = &#39;Other&#39;&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;threshold&#34;</span><span class=p>:</span> <span class=mi>600</span><span class=p>,</span> <span class=c1># 10分以上でアラート</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;duration&#34;</span><span class=p>:</span> <span class=mi>60</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>]</span>
+</span></span></code></pre></td></tr></table></div></div><hr><h2 id=-nginxwebサーバー統合>🌐 Nginx・Webサーバー統合</h2><h3 id=nginx基礎からコンテナ最適化まで>Nginx基礎からコンテナ最適化まで</h3><p><strong>Nginx + Docker 運用のベストプラクティス：</strong></p><h4 id=1-高性能nginx設定>1. 高性能Nginx設定</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>  1
+</span><span class=lnt>  2
+</span><span class=lnt>  3
+</span><span class=lnt>  4
+</span><span class=lnt>  5
+</span><span class=lnt>  6
+</span><span class=lnt>  7
+</span><span class=lnt>  8
+</span><span class=lnt>  9
+</span><span class=lnt> 10
+</span><span class=lnt> 11
+</span><span class=lnt> 12
+</span><span class=lnt> 13
+</span><span class=lnt> 14
+</span><span class=lnt> 15
+</span><span class=lnt> 16
+</span><span class=lnt> 17
+</span><span class=lnt> 18
+</span><span class=lnt> 19
+</span><span class=lnt> 20
+</span><span class=lnt> 21
+</span><span class=lnt> 22
+</span><span class=lnt> 23
+</span><span class=lnt> 24
+</span><span class=lnt> 25
+</span><span class=lnt> 26
+</span><span class=lnt> 27
+</span><span class=lnt> 28
+</span><span class=lnt> 29
+</span><span class=lnt> 30
+</span><span class=lnt> 31
+</span><span class=lnt> 32
+</span><span class=lnt> 33
+</span><span class=lnt> 34
+</span><span class=lnt> 35
+</span><span class=lnt> 36
+</span><span class=lnt> 37
+</span><span class=lnt> 38
+</span><span class=lnt> 39
+</span><span class=lnt> 40
+</span><span class=lnt> 41
+</span><span class=lnt> 42
+</span><span class=lnt> 43
+</span><span class=lnt> 44
+</span><span class=lnt> 45
+</span><span class=lnt> 46
+</span><span class=lnt> 47
+</span><span class=lnt> 48
+</span><span class=lnt> 49
+</span><span class=lnt> 50
+</span><span class=lnt> 51
+</span><span class=lnt> 52
+</span><span class=lnt> 53
+</span><span class=lnt> 54
+</span><span class=lnt> 55
+</span><span class=lnt> 56
+</span><span class=lnt> 57
+</span><span class=lnt> 58
+</span><span class=lnt> 59
+</span><span class=lnt> 60
+</span><span class=lnt> 61
+</span><span class=lnt> 62
+</span><span class=lnt> 63
+</span><span class=lnt> 64
+</span><span class=lnt> 65
+</span><span class=lnt> 66
+</span><span class=lnt> 67
+</span><span class=lnt> 68
+</span><span class=lnt> 69
+</span><span class=lnt> 70
+</span><span class=lnt> 71
+</span><span class=lnt> 72
+</span><span class=lnt> 73
+</span><span class=lnt> 74
+</span><span class=lnt> 75
+</span><span class=lnt> 76
+</span><span class=lnt> 77
+</span><span class=lnt> 78
+</span><span class=lnt> 79
+</span><span class=lnt> 80
+</span><span class=lnt> 81
+</span><span class=lnt> 82
+</span><span class=lnt> 83
+</span><span class=lnt> 84
+</span><span class=lnt> 85
+</span><span class=lnt> 86
+</span><span class=lnt> 87
+</span><span class=lnt> 88
+</span><span class=lnt> 89
+</span><span class=lnt> 90
+</span><span class=lnt> 91
+</span><span class=lnt> 92
+</span><span class=lnt> 93
+</span><span class=lnt> 94
+</span><span class=lnt> 95
+</span><span class=lnt> 96
+</span><span class=lnt> 97
+</span><span class=lnt> 98
+</span><span class=lnt> 99
+</span><span class=lnt>100
+</span><span class=lnt>101
+</span><span class=lnt>102
+</span><span class=lnt>103
+</span><span class=lnt>104
+</span><span class=lnt>105
+</span><span class=lnt>106
+</span><span class=lnt>107
+</span><span class=lnt>108
+</span><span class=lnt>109
+</span><span class=lnt>110
+</span><span class=lnt>111
+</span><span class=lnt>112
+</span><span class=lnt>113
+</span><span class=lnt>114
+</span><span class=lnt>115
+</span><span class=lnt>116
+</span><span class=lnt>117
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-nginx data-lang=nginx><span class=line><span class=cl><span class=c1># nginx.conf - 本番環境最適化版
+</span></span></span><span class=line><span class=cl><span class=k>user</span> <span class=s>nginx</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=k>worker_processes</span> <span class=s>auto</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=k>worker_rlimit_nofile</span> <span class=mi>65535</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>events</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kn>worker_connections</span> <span class=mi>4096</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>use</span> <span class=s>epoll</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>multi_accept</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>http</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c1># 基本設定
+</span></span></span><span class=line><span class=cl>    <span class=kn>sendfile</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>tcp_nopush</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>tcp_nodelay</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>keepalive_timeout</span> <span class=mi>65</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>keepalive_requests</span> <span class=mi>1000</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=c1># パフォーマンス最適化
+</span></span></span><span class=line><span class=cl>    <span class=kn>open_file_cache</span> <span class=s>max=10000</span> <span class=s>inactive=20s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>open_file_cache_valid</span> <span class=s>30s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>open_file_cache_min_uses</span> <span class=mi>2</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>open_file_cache_errors</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=c1># 圧縮設定
+</span></span></span><span class=line><span class=cl>    <span class=kn>gzip</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>gzip_vary</span> <span class=no>on</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>gzip_min_length</span> <span class=mi>1000</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>gzip_types</span>
+</span></span><span class=line><span class=cl>        <span class=s>application/javascript</span>
+</span></span><span class=line><span class=cl>        <span class=s>application/json</span>
+</span></span><span class=line><span class=cl>        <span class=s>application/xml</span>
+</span></span><span class=line><span class=cl>        <span class=s>text/css</span>
+</span></span><span class=line><span class=cl>        <span class=s>text/plain</span>
+</span></span><span class=line><span class=cl>        <span class=s>text/xml</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=c1># セキュリティヘッダー
+</span></span></span><span class=line><span class=cl>    <span class=kn>add_header</span> <span class=s>X-Frame-Options</span> <span class=s>DENY</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>add_header</span> <span class=s>X-Content-Type-Options</span> <span class=s>nosniff</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>add_header</span> <span class=s>X-XSS-Protection</span> <span class=s>&#34;1</span><span class=p>;</span> <span class=kn>mode=block&#34;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>add_header</span> <span class=s>Strict-Transport-Security</span> <span class=s>&#34;max-age=31536000</span><span class=p>;</span> <span class=kn>includeSubDomains&#34;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=c1># ログ設定
+</span></span></span><span class=line><span class=cl>    <span class=kn>log_format</span> <span class=s>json_combined</span> <span class=s>escape=json</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;</span><span class=p>{</span><span class=kn>&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;time_local&#34;:&#34;</span><span class=nv>$time_local&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;remote_addr&#34;:&#34;</span><span class=nv>$remote_addr&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;remote_user&#34;:&#34;</span><span class=nv>$remote_user&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;request&#34;:&#34;</span><span class=nv>$request&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;status&#34;:</span> <span class=s>&#34;</span><span class=nv>$status&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;body_bytes_sent&#34;:&#34;</span><span class=nv>$body_bytes_sent&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;request_time&#34;:&#34;</span><span class=nv>$request_time&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;http_referrer&#34;:&#34;</span><span class=nv>$http_referer&#34;,&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;&#34;http_user_agent&#34;:&#34;</span><span class=nv>$http_user_agent&#34;&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=s>&#39;</span><span class=err>}</span><span class=s>&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=kn>access_log</span> <span class=s>/var/log/nginx/access.log</span> <span class=s>json_combined</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kn>error_log</span> <span class=s>/var/log/nginx/error.log</span> <span class=s>warn</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=c1># アップストリーム設定
+</span></span></span><span class=line><span class=cl>    <span class=kn>upstream</span> <span class=s>app_backend</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=kn>server</span> <span class=n>app1</span><span class=p>:</span><span class=mi>3000</span> <span class=s>max_fails=3</span> <span class=s>fail_timeout=30s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>server</span> <span class=n>app2</span><span class=p>:</span><span class=mi>3000</span> <span class=s>max_fails=3</span> <span class=s>fail_timeout=30s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>keepalive</span> <span class=mi>32</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=kn>server</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=kn>listen</span> <span class=mi>80</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>server_name</span> <span class=s>_</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>return</span> <span class=mi>301</span> <span class=s>https://</span><span class=nv>$server_name$request_uri</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=kn>server</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=kn>listen</span> <span class=mi>443</span> <span class=s>ssl</span> <span class=s>http2</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>server_name</span> <span class=s>example.com</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># SSL設定
+</span></span></span><span class=line><span class=cl>        <span class=kn>ssl_certificate</span> <span class=s>/etc/ssl/certs/server.crt</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>ssl_certificate_key</span> <span class=s>/etc/ssl/private/server.key</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>ssl_protocols</span> <span class=s>TLSv1.2</span> <span class=s>TLSv1.3</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>ssl_ciphers</span> <span class=s>ECDHE-RSA-AES256-GCM-SHA512:DHE-RSA-AES256-GCM-SHA512</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kn>ssl_prefer_server_ciphers</span> <span class=no>off</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># 静的ファイル配信
+</span></span></span><span class=line><span class=cl>        <span class=kn>location</span> <span class=s>/static/</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=kn>alias</span> <span class=s>/var/www/static/</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>expires</span> <span class=s>1y</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>add_header</span> <span class=s>Cache-Control</span> <span class=s>&#34;public,</span> <span class=s>immutable&#34;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># アプリケーションプロキシ
+</span></span></span><span class=line><span class=cl>        <span class=kn>location</span> <span class=s>/</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_pass</span> <span class=s>http://app_backend</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_http_version</span> <span class=mi>1</span><span class=s>.1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_set_header</span> <span class=s>Upgrade</span> <span class=nv>$http_upgrade</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_set_header</span> <span class=s>Connection</span> <span class=s>&#39;upgrade&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_set_header</span> <span class=s>Host</span> <span class=nv>$host</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_set_header</span> <span class=s>X-Real-IP</span> <span class=nv>$remote_addr</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_set_header</span> <span class=s>X-Forwarded-For</span> <span class=nv>$proxy_add_x_forwarded_for</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_set_header</span> <span class=s>X-Forwarded-Proto</span> <span class=nv>$scheme</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_cache_bypass</span> <span class=nv>$http_upgrade</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># タイムアウト設定
+</span></span></span><span class=line><span class=cl>            <span class=kn>proxy_connect_timeout</span> <span class=s>5s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_send_timeout</span> <span class=s>60s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>proxy_read_timeout</span> <span class=s>60s</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># ヘルスチェック用エンドポイント
+</span></span></span><span class=line><span class=cl>        <span class=kn>location</span> <span class=s>/health</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=kn>access_log</span> <span class=no>off</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>return</span> <span class=mi>200</span> <span class=s>&#34;healthy\n&#34;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=kn>add_header</span> <span class=s>Content-Type</span> <span class=s>text/plain</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=2-マルチステージビルドによるnginx最適化>2. マルチステージビルドによるNginx最適化</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># Nginx + アプリケーション統合Dockerfile</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>node:18-alpine</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>builder</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> package*.json ./<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> npm ci<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> . .<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> npm run build<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>nginx:alpine</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>production</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># カスタムNginx設定</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> nginx.conf /etc/nginx/nginx.conf<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> ssl/ /etc/ssl/<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># ビルド成果物コピー</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>builder /app/dist /var/www/html<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>builder /app/static /var/www/static<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># ログディレクトリ作成</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> mkdir -p /var/log/nginx<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># ヘルスチェック</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>HEALTHCHECK</span> --interval<span class=o>=</span>30s --timeout<span class=o>=</span>3s --start-period<span class=o>=</span>5s --retries<span class=o>=</span><span class=m>3</span> <span class=se>\
+</span></span></span><span class=line><span class=cl>    CMD curl -f http://localhost/health <span class=o>||</span> <span class=nb>exit</span> <span class=m>1</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>80</span> <span class=m>443</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>CMD</span> <span class=p>[</span><span class=s2>&#34;nginx&#34;</span><span class=p>,</span> <span class=s2>&#34;-g&#34;</span><span class=p>,</span> <span class=s2>&#34;daemon off;&#34;</span><span class=p>]</span><span class=err>
+</span></span></span></code></pre></td></tr></table></div></div><h4 id=3-docker-compose-での統合運用>3. Docker Compose での統合運用</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=c># docker-compose.yml - Nginx + アプリケーション</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>version</span><span class=p>:</span><span class=w> </span><span class=s1>&#39;3.8&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>services</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>nginx</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>build</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>context</span><span class=p>:</span><span class=w> </span><span class=l>.</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>dockerfile</span><span class=p>:</span><span class=w> </span><span class=l>Dockerfile.nginx</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>ports</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=s2>&#34;80:80&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=s2>&#34;443:443&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>volumes</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>./ssl:/etc/ssl/certs:ro</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>nginx_logs:/var/log/nginx</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>depends_on</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>app1</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>app2</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>networks</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>app_network</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>deploy</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>resources</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>limits</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>memory</span><span class=p>:</span><span class=w> </span><span class=l>256M</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>cpus</span><span class=p>:</span><span class=w> </span><span class=s1>&#39;0.5&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>app1</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>build</span><span class=p>:</span><span class=w> </span><span class=l>.</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>environment</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>NODE_ENV=production</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>PORT=3000</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>networks</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>app_network</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>deploy</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>replicas</span><span class=p>:</span><span class=w> </span><span class=m>2</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>resources</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>limits</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>memory</span><span class=p>:</span><span class=w> </span><span class=l>512M</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>cpus</span><span class=p>:</span><span class=w> </span><span class=s1>&#39;1.0&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>app2</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>build</span><span class=p>:</span><span class=w> </span><span class=l>.</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>environment</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>NODE_ENV=production</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>PORT=3000</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>networks</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>app_network</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>deploy</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>replicas</span><span class=p>:</span><span class=w> </span><span class=m>2</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>log_aggregator</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>image</span><span class=p>:</span><span class=w> </span><span class=l>fluent/fluentd:latest</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>volumes</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>nginx_logs:/var/log/nginx:ro</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>./fluentd.conf:/fluentd/etc/fluent.conf</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>networks</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span>- <span class=l>app_network</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>volumes</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>nginx_logs</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>networks</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>app_network</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>driver</span><span class=p>:</span><span class=w> </span><span class=l>bridge</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><hr><h2 id=-aws-ecsfargate運用>☁️ AWS ECS・Fargate運用</h2><h3 id=閉域vpc環境でのコンテナ運用>閉域VPC環境でのコンテナ運用</h3><p><strong>セキュアなECS/Fargate構成：</strong></p><h4 id=1-閉域vpc設計>1. 閉域VPC設計</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=c># CloudFormation テンプレート</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>AWSTemplateFormatVersion</span><span class=p>:</span><span class=w> </span><span class=s1>&#39;2010-09-09&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>Description</span><span class=p>:</span><span class=w> </span><span class=s1>&#39;Secure ECS cluster in private VPC&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>Resources</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=c># VPC設定</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>VPC</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::EC2::VPC</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>CidrBlock</span><span class=p>:</span><span class=w> </span><span class=m>10.0.0.0</span><span class=l>/16</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>EnableDnsHostnames</span><span class=p>:</span><span class=w> </span><span class=kc>true</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>EnableDnsSupport</span><span class=p>:</span><span class=w> </span><span class=kc>true</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=c># プライベートサブネット</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>PrivateSubnet1</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::EC2::Subnet</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcId</span><span class=p>:</span><span class=w> </span>!<span class=l>Ref VPC</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>CidrBlock</span><span class=p>:</span><span class=w> </span><span class=m>10.0.1.0</span><span class=l>/24</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>AvailabilityZone</span><span class=p>:</span><span class=w> </span>!<span class=l>Select [0, !GetAZs &#39;&#39;]</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>PrivateSubnet2</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::EC2::Subnet</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcId</span><span class=p>:</span><span class=w> </span>!<span class=l>Ref VPC</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>CidrBlock</span><span class=p>:</span><span class=w> </span><span class=m>10.0.2.0</span><span class=l>/24</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>AvailabilityZone</span><span class=p>:</span><span class=w> </span>!<span class=l>Select [1, !GetAZs &#39;&#39;]</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=c># VPCエンドポイント（ECR用）</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>ECREndpoint</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::EC2::VPCEndpoint</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcId</span><span class=p>:</span><span class=w> </span>!<span class=l>Ref VPC</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ServiceName</span><span class=p>:</span><span class=w> </span>!<span class=l>Sub &#39;com.amazonaws.${AWS::Region}.ecr.dkr&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcEndpointType</span><span class=p>:</span><span class=w> </span><span class=l>Interface</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>SubnetIds</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span>- !<span class=l>Ref PrivateSubnet1</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span>- !<span class=l>Ref PrivateSubnet2</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>ECRAPIEndpoint</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::EC2::VPCEndpoint</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcId</span><span class=p>:</span><span class=w> </span>!<span class=l>Ref VPC</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ServiceName</span><span class=p>:</span><span class=w> </span>!<span class=l>Sub &#39;com.amazonaws.${AWS::Region}.ecr.api&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcEndpointType</span><span class=p>:</span><span class=w> </span><span class=l>Interface</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=c># S3エンドポイント</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>S3Endpoint</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::EC2::VPCEndpoint</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcId</span><span class=p>:</span><span class=w> </span>!<span class=l>Ref VPC</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ServiceName</span><span class=p>:</span><span class=w> </span>!<span class=l>Sub &#39;com.amazonaws.${AWS::Region}.s3&#39;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>VpcEndpointType</span><span class=p>:</span><span class=w> </span><span class=l>Gateway</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=c># ECSクラスター</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>ECSCluster</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Type</span><span class=p>:</span><span class=w> </span><span class=l>AWS::ECS::Cluster</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>Properties</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ClusterName</span><span class=p>:</span><span class=w> </span><span class=l>secure-private-cluster</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>ClusterSettings</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span>- <span class=nt>Name</span><span class=p>:</span><span class=w> </span><span class=l>containerInsights</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>Value</span><span class=p>:</span><span class=w> </span><span class=l>enabled</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><h4 id=2-fargate-タスク定義>2. Fargate タスク定義</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span><span class=lnt>64
+</span><span class=lnt>65
+</span><span class=lnt>66
+</span><span class=lnt>67
+</span><span class=lnt>68
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-json data-lang=json><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;family&#34;</span><span class=p>:</span> <span class=s2>&#34;secure-app&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;networkMode&#34;</span><span class=p>:</span> <span class=s2>&#34;awsvpc&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;requiresCompatibilities&#34;</span><span class=p>:</span> <span class=p>[</span><span class=s2>&#34;FARGATE&#34;</span><span class=p>],</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;cpu&#34;</span><span class=p>:</span> <span class=s2>&#34;512&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;memory&#34;</span><span class=p>:</span> <span class=s2>&#34;1024&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;executionRoleArn&#34;</span><span class=p>:</span> <span class=s2>&#34;arn:aws:iam::ACCOUNT:role/ecsTaskExecutionRole&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;taskRoleArn&#34;</span><span class=p>:</span> <span class=s2>&#34;arn:aws:iam::ACCOUNT:role/ecsTaskRole&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>  <span class=nt>&#34;containerDefinitions&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;nginx&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;image&#34;</span><span class=p>:</span> <span class=s2>&#34;your-account.dkr.ecr.region.amazonaws.com/nginx:latest&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;portMappings&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;containerPort&#34;</span><span class=p>:</span> <span class=mi>80</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;protocol&#34;</span><span class=p>:</span> <span class=s2>&#34;tcp&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>],</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;essential&#34;</span><span class=p>:</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;logConfiguration&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;logDriver&#34;</span><span class=p>:</span> <span class=s2>&#34;awslogs&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;options&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;awslogs-group&#34;</span><span class=p>:</span> <span class=s2>&#34;/ecs/secure-app&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;awslogs-region&#34;</span><span class=p>:</span> <span class=s2>&#34;us-east-1&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;awslogs-stream-prefix&#34;</span><span class=p>:</span> <span class=s2>&#34;nginx&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>},</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;healthCheck&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;command&#34;</span><span class=p>:</span> <span class=p>[</span><span class=s2>&#34;CMD-SHELL&#34;</span><span class=p>,</span> <span class=s2>&#34;curl -f http://localhost/health || exit 1&#34;</span><span class=p>],</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;interval&#34;</span><span class=p>:</span> <span class=mi>30</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;timeout&#34;</span><span class=p>:</span> <span class=mi>5</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;retries&#34;</span><span class=p>:</span> <span class=mi>3</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;startPeriod&#34;</span><span class=p>:</span> <span class=mi>60</span>
+</span></span><span class=line><span class=cl>      <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>},</span>
+</span></span><span class=line><span class=cl>    <span class=p>{</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;app&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;image&#34;</span><span class=p>:</span> <span class=s2>&#34;your-account.dkr.ecr.region.amazonaws.com/app:latest&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;portMappings&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;containerPort&#34;</span><span class=p>:</span> <span class=mi>3000</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;protocol&#34;</span><span class=p>:</span> <span class=s2>&#34;tcp&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>],</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;essential&#34;</span><span class=p>:</span> <span class=kc>true</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;environment&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;NODE_ENV&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;value&#34;</span><span class=p>:</span> <span class=s2>&#34;production&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>],</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;secrets&#34;</span><span class=p>:</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>        <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;name&#34;</span><span class=p>:</span> <span class=s2>&#34;DATABASE_URL&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;valueFrom&#34;</span><span class=p>:</span> <span class=s2>&#34;arn:aws:secretsmanager:region:account:secret:database-url&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>],</span>
+</span></span><span class=line><span class=cl>      <span class=nt>&#34;logConfiguration&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;logDriver&#34;</span><span class=p>:</span> <span class=s2>&#34;awslogs&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=nt>&#34;options&#34;</span><span class=p>:</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;awslogs-group&#34;</span><span class=p>:</span> <span class=s2>&#34;/ecs/secure-app&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;awslogs-region&#34;</span><span class=p>:</span> <span class=s2>&#34;us-east-1&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>          <span class=nt>&#34;awslogs-stream-prefix&#34;</span><span class=p>:</span> <span class=s2>&#34;app&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>      <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>  <span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=3-terraform-による-infrastructure-as-code>3. Terraform による Infrastructure as Code</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span><span class=lnt>64
+</span><span class=lnt>65
+</span><span class=lnt>66
+</span><span class=lnt>67
+</span><span class=lnt>68
+</span><span class=lnt>69
+</span><span class=lnt>70
+</span><span class=lnt>71
+</span><span class=lnt>72
+</span><span class=lnt>73
+</span><span class=lnt>74
+</span><span class=lnt>75
+</span><span class=lnt>76
+</span><span class=lnt>77
+</span><span class=lnt>78
+</span><span class=lnt>79
+</span><span class=lnt>80
+</span><span class=lnt>81
+</span><span class=lnt>82
+</span><span class=lnt>83
+</span><span class=lnt>84
+</span><span class=lnt>85
+</span><span class=lnt>86
+</span><span class=lnt>87
+</span><span class=lnt>88
+</span><span class=lnt>89
+</span><span class=lnt>90
+</span><span class=lnt>91
+</span><span class=lnt>92
+</span><span class=lnt>93
+</span><span class=lnt>94
+</span><span class=lnt>95
+</span><span class=lnt>96
+</span><span class=lnt>97
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-hcl data-lang=hcl><span class=line><span class=cl><span class=c1># main.tf
+</span></span></span><span class=line><span class=cl><span class=k>provider</span> <span class=s2>&#34;aws&#34;</span> {
+</span></span><span class=line><span class=cl><span class=n>  region</span> <span class=o>=</span> <span class=k>var</span><span class=p>.</span><span class=k>aws_region</span>
+</span></span><span class=line><span class=cl>}<span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1># ECSクラスター
+</span></span></span><span class=line><span class=cl><span class=k>resource</span> <span class=s2>&#34;aws_ecs_cluster&#34; &#34;main&#34;</span> {
+</span></span><span class=line><span class=cl><span class=n>  name</span> <span class=o>=</span> <span class=s2>&#34;secure-cluster&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>setting</span> {
+</span></span><span class=line><span class=cl><span class=n>    name</span>  <span class=o>=</span> <span class=s2>&#34;containerInsights&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>    value</span> <span class=o>=</span> <span class=s2>&#34;enabled&#34;</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>  tags</span> <span class=o>=</span> {
+</span></span><span class=line><span class=cl><span class=n>    Environment</span> <span class=o>=</span> <span class=k>var</span><span class=p>.</span><span class=k>environment</span>
+</span></span><span class=line><span class=cl><span class=n>    Project</span>     <span class=o>=</span> <span class=k>var</span><span class=p>.</span><span class=k>project_name</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>}<span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1># ECSサービス
+</span></span></span><span class=line><span class=cl><span class=k>resource</span> <span class=s2>&#34;aws_ecs_service&#34; &#34;app&#34;</span> {
+</span></span><span class=line><span class=cl><span class=n>  name</span>            <span class=o>=</span> <span class=s2>&#34;secure-app-service&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  cluster</span>         <span class=o>=</span> <span class=k>aws_ecs_cluster</span><span class=p>.</span><span class=k>main</span><span class=p>.</span><span class=k>id</span>
+</span></span><span class=line><span class=cl><span class=n>  task_definition</span> <span class=o>=</span> <span class=k>aws_ecs_task_definition</span><span class=p>.</span><span class=k>app</span><span class=p>.</span><span class=k>arn</span>
+</span></span><span class=line><span class=cl><span class=n>  desired_count</span>   <span class=o>=</span> <span class=k>var</span><span class=p>.</span><span class=k>desired_count</span>
+</span></span><span class=line><span class=cl><span class=n>  launch_type</span>     <span class=o>=</span> <span class=s2>&#34;FARGATE&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>network_configuration</span> {
+</span></span><span class=line><span class=cl><span class=n>    subnets</span>          <span class=o>=</span> <span class=k>var</span><span class=p>.</span><span class=k>private_subnet_ids</span>
+</span></span><span class=line><span class=cl><span class=n>    security_groups</span>  <span class=o>=</span> <span class=p>[</span><span class=k>aws_security_group</span><span class=p>.</span><span class=k>ecs_tasks</span><span class=p>.</span><span class=k>id</span><span class=p>]</span>
+</span></span><span class=line><span class=cl><span class=n>    assign_public_ip</span> <span class=o>=</span> <span class=kt>false</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>load_balancer</span> {
+</span></span><span class=line><span class=cl><span class=n>    target_group_arn</span> <span class=o>=</span> <span class=k>aws_lb_target_group</span><span class=p>.</span><span class=k>app</span><span class=p>.</span><span class=k>arn</span>
+</span></span><span class=line><span class=cl><span class=n>    container_name</span>   <span class=o>=</span> <span class=s2>&#34;nginx&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>    container_port</span>   <span class=o>=</span> <span class=m>80</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>deployment_configuration</span> {
+</span></span><span class=line><span class=cl><span class=n>    maximum_percent</span>         <span class=o>=</span> <span class=m>200</span>
+</span></span><span class=line><span class=cl><span class=n>    minimum_healthy_percent</span> <span class=o>=</span> <span class=m>50</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>  depends_on</span> <span class=o>=</span> <span class=p>[</span><span class=k>aws_lb_listener</span><span class=p>.</span><span class=k>app</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>}<span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1># セキュリティグループ
+</span></span></span><span class=line><span class=cl><span class=k>resource</span> <span class=s2>&#34;aws_security_group&#34; &#34;ecs_tasks&#34;</span> {
+</span></span><span class=line><span class=cl><span class=n>  name</span>        <span class=o>=</span> <span class=s2>&#34;ecs-tasks-sg&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  description</span> <span class=o>=</span> <span class=s2>&#34;Allow inbound access for ECS tasks&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  vpc_id</span>      <span class=o>=</span> <span class=k>var</span><span class=p>.</span><span class=k>vpc_id</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>ingress</span> {
+</span></span><span class=line><span class=cl><span class=n>    protocol</span>        <span class=o>=</span> <span class=s2>&#34;tcp&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>    from_port</span>       <span class=o>=</span> <span class=m>80</span>
+</span></span><span class=line><span class=cl><span class=n>    to_port</span>         <span class=o>=</span> <span class=m>80</span>
+</span></span><span class=line><span class=cl><span class=n>    security_groups</span> <span class=o>=</span> <span class=p>[</span><span class=k>aws_security_group</span><span class=p>.</span><span class=k>alb</span><span class=p>.</span><span class=k>id</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>egress</span> {
+</span></span><span class=line><span class=cl><span class=n>    protocol</span>    <span class=o>=</span> <span class=s2>&#34;-1&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>    from_port</span>   <span class=o>=</span> <span class=m>0</span>
+</span></span><span class=line><span class=cl><span class=n>    to_port</span>     <span class=o>=</span> <span class=m>0</span>
+</span></span><span class=line><span class=cl><span class=n>    cidr_blocks</span> <span class=o>=</span> <span class=p>[</span><span class=s2>&#34;0.0.0.0/0&#34;</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>  tags</span> <span class=o>=</span> {
+</span></span><span class=line><span class=cl><span class=n>    Name</span> <span class=o>=</span> <span class=s2>&#34;ecs-tasks-sg&#34;</span>
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>}<span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1>
+</span></span></span><span class=line><span class=cl><span class=c1># Auto Scaling設定
+</span></span></span><span class=line><span class=cl><span class=k>resource</span> <span class=s2>&#34;aws_appautoscaling_target&#34; &#34;ecs_target&#34;</span> {
+</span></span><span class=line><span class=cl><span class=n>  max_capacity</span>       <span class=o>=</span> <span class=m>10</span>
+</span></span><span class=line><span class=cl><span class=n>  min_capacity</span>       <span class=o>=</span> <span class=m>2</span>
+</span></span><span class=line><span class=cl><span class=n>  resource_id</span>        <span class=o>=</span> <span class=s2>&#34;service/${aws_ecs_cluster.main.name}/${aws_ecs_service.app.name}&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  scalable_dimension</span> <span class=o>=</span> <span class=s2>&#34;ecs:service:DesiredCount&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  service_namespace</span>  <span class=o>=</span> <span class=s2>&#34;ecs&#34;</span>
+</span></span><span class=line><span class=cl>}
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>resource</span> <span class=s2>&#34;aws_appautoscaling_policy&#34; &#34;scale_up&#34;</span> {
+</span></span><span class=line><span class=cl><span class=n>  name</span>               <span class=o>=</span> <span class=s2>&#34;scale-up&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  policy_type</span>        <span class=o>=</span> <span class=s2>&#34;TargetTrackingScaling&#34;</span>
+</span></span><span class=line><span class=cl><span class=n>  resource_id</span>        <span class=o>=</span> <span class=k>aws_appautoscaling_target</span><span class=p>.</span><span class=k>ecs_target</span><span class=p>.</span><span class=k>resource_id</span>
+</span></span><span class=line><span class=cl><span class=n>  scalable_dimension</span> <span class=o>=</span> <span class=k>aws_appautoscaling_target</span><span class=p>.</span><span class=k>ecs_target</span><span class=p>.</span><span class=k>scalable_dimension</span>
+</span></span><span class=line><span class=cl><span class=n>  service_namespace</span>  <span class=o>=</span> <span class=k>aws_appautoscaling_target</span><span class=p>.</span><span class=k>ecs_target</span><span class=p>.</span><span class=k>service_namespace</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>  <span class=k>target_tracking_scaling_policy_configuration</span> {
+</span></span><span class=line><span class=cl><span class=n>    target_value</span> <span class=o>=</span> <span class=m>70</span><span class=p>.</span><span class=m>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>predefined_metric_specification</span> {
+</span></span><span class=line><span class=cl><span class=n>      predefined_metric_type</span> <span class=o>=</span> <span class=s2>&#34;ECSServiceAverageCPUUtilization&#34;</span>
+</span></span><span class=line><span class=cl>    }
+</span></span><span class=line><span class=cl>  }
+</span></span><span class=line><span class=cl>}
+</span></span></code></pre></td></tr></table></div></div><hr><h2 id=-セキュリティベストプラクティス>🔒 セキュリティ・ベストプラクティス</h2><h3 id=コンテナセキュリティの実装>コンテナセキュリティの実装</h3><p><strong>多層防御アプローチ：</strong></p><h4 id=1-イメージセキュリティ>1. イメージセキュリティ</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># セキュアなDockerfile例</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>node:18-alpine</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>base</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># セキュリティ強化</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> apk --no-cache add dumb-init <span class=se>\
+</span></span></span><span class=line><span class=cl>    <span class=o>&amp;&amp;</span> addgroup -g <span class=m>1001</span> -S nodejs <span class=se>\
+</span></span></span><span class=line><span class=cl>    <span class=o>&amp;&amp;</span> adduser -S nextjs -u <span class=m>1001</span> -G nodejs<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 脆弱性スキャン対応</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> apk update <span class=o>&amp;&amp;</span> apk upgrade<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>base</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>deps</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>USER</span><span class=w> </span><span class=s>nextjs</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 依存関係のセキュリティ監査</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --chown<span class=o>=</span>nextjs:nodejs package*.json ./<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span> npm audit --audit-level moderate <span class=se>\
+</span></span></span><span class=line><span class=cl>    <span class=o>&amp;&amp;</span> npm ci --only<span class=o>=</span>production<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>base</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>runner</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>USER</span><span class=w> </span><span class=s>nextjs</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># 最小権限でファイルコピー</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>deps --chown<span class=o>=</span>nextjs:nodejs /app/node_modules ./node_modules<span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --chown<span class=o>=</span>nextjs:nodejs . .<span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># セキュリティヘッダー設定</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>3000</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>ENV</span> PORT <span class=m>3000</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl><span class=c># dumb-init使用でPID 1問題回避</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>ENTRYPOINT</span> <span class=p>[</span><span class=s2>&#34;dumb-init&#34;</span><span class=p>,</span> <span class=s2>&#34;--&#34;</span><span class=p>]</span><span class=err>
+</span></span></span><span class=line><span class=cl><span class=k>CMD</span> <span class=p>[</span><span class=s2>&#34;npm&#34;</span><span class=p>,</span> <span class=s2>&#34;start&#34;</span><span class=p>]</span><span class=err>
+</span></span></span></code></pre></td></tr></table></div></div><h4 id=2-ランタイムセキュリティ監視>2. ランタイムセキュリティ監視</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span><span class=lnt>36
+</span><span class=lnt>37
+</span><span class=lnt>38
+</span><span class=lnt>39
+</span><span class=lnt>40
+</span><span class=lnt>41
+</span><span class=lnt>42
+</span><span class=lnt>43
+</span><span class=lnt>44
+</span><span class=lnt>45
+</span><span class=lnt>46
+</span><span class=lnt>47
+</span><span class=lnt>48
+</span><span class=lnt>49
+</span><span class=lnt>50
+</span><span class=lnt>51
+</span><span class=lnt>52
+</span><span class=lnt>53
+</span><span class=lnt>54
+</span><span class=lnt>55
+</span><span class=lnt>56
+</span><span class=lnt>57
+</span><span class=lnt>58
+</span><span class=lnt>59
+</span><span class=lnt>60
+</span><span class=lnt>61
+</span><span class=lnt>62
+</span><span class=lnt>63
+</span><span class=lnt>64
+</span><span class=lnt>65
+</span><span class=lnt>66
+</span><span class=lnt>67
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=c1># セキュリティ監視コンテナ</span>
+</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>docker</span>
+</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>psutil</span>
+</span></span><span class=line><span class=cl><span class=kn>import</span> <span class=nn>logging</span>
+</span></span><span class=line><span class=cl><span class=kn>from</span> <span class=nn>datetime</span> <span class=kn>import</span> <span class=n>datetime</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>ContainerSecurityMonitor</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>client</span> <span class=o>=</span> <span class=n>docker</span><span class=o>.</span><span class=n>from_env</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>logger</span> <span class=o>=</span> <span class=n>logging</span><span class=o>.</span><span class=n>getLogger</span><span class=p>(</span><span class=vm>__name__</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>monitor_container_behavior</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>container_id</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;コンテナの異常動作監視&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=n>container</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>client</span><span class=o>.</span><span class=n>containers</span><span class=o>.</span><span class=n>get</span><span class=p>(</span><span class=n>container_id</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># リソース使用量監視</span>
+</span></span><span class=line><span class=cl>            <span class=n>stats</span> <span class=o>=</span> <span class=n>container</span><span class=o>.</span><span class=n>stats</span><span class=p>(</span><span class=n>stream</span><span class=o>=</span><span class=kc>False</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=n>cpu_usage</span> <span class=o>=</span> <span class=bp>self</span><span class=o>.</span><span class=n>calculate_cpu_percentage</span><span class=p>(</span><span class=n>stats</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=n>memory_usage</span> <span class=o>=</span> <span class=n>stats</span><span class=p>[</span><span class=s1>&#39;memory_stats&#39;</span><span class=p>][</span><span class=s1>&#39;usage&#39;</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># 異常検知</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=n>cpu_usage</span> <span class=o>&gt;</span> <span class=mi>80</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>                <span class=bp>self</span><span class=o>.</span><span class=n>alert_high_cpu_usage</span><span class=p>(</span><span class=n>container_id</span><span class=p>,</span> <span class=n>cpu_usage</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=n>memory_usage</span> <span class=o>&gt;</span> <span class=mi>1024</span> <span class=o>*</span> <span class=mi>1024</span> <span class=o>*</span> <span class=mi>1024</span><span class=p>:</span>  <span class=c1># 1GB</span>
+</span></span><span class=line><span class=cl>                <span class=bp>self</span><span class=o>.</span><span class=n>alert_high_memory_usage</span><span class=p>(</span><span class=n>container_id</span><span class=p>,</span> <span class=n>memory_usage</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># ネットワーク通信監視</span>
+</span></span><span class=line><span class=cl>            <span class=n>network_stats</span> <span class=o>=</span> <span class=n>stats</span><span class=p>[</span><span class=s1>&#39;networks&#39;</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>            <span class=bp>self</span><span class=o>.</span><span class=n>monitor_network_traffic</span><span class=p>(</span><span class=n>container_id</span><span class=p>,</span> <span class=n>network_stats</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># プロセス監視</span>
+</span></span><span class=line><span class=cl>            <span class=n>processes</span> <span class=o>=</span> <span class=n>container</span><span class=o>.</span><span class=n>top</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>            <span class=bp>self</span><span class=o>.</span><span class=n>monitor_processes</span><span class=p>(</span><span class=n>container_id</span><span class=p>,</span> <span class=n>processes</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>        <span class=k>except</span> <span class=n>docker</span><span class=o>.</span><span class=n>errors</span><span class=o>.</span><span class=n>NotFound</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=bp>self</span><span class=o>.</span><span class=n>logger</span><span class=o>.</span><span class=n>warning</span><span class=p>(</span><span class=sa>f</span><span class=s2>&#34;Container </span><span class=si>{</span><span class=n>container_id</span><span class=si>}</span><span class=s2> not found&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=bp>self</span><span class=o>.</span><span class=n>logger</span><span class=o>.</span><span class=n>error</span><span class=p>(</span><span class=sa>f</span><span class=s2>&#34;Monitoring error: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s2>&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>monitor_network_traffic</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>container_id</span><span class=p>,</span> <span class=n>network_stats</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;ネットワーク通信の異常検知&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=k>for</span> <span class=n>interface</span><span class=p>,</span> <span class=n>stats</span> <span class=ow>in</span> <span class=n>network_stats</span><span class=o>.</span><span class=n>items</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>            <span class=n>rx_bytes</span> <span class=o>=</span> <span class=n>stats</span><span class=p>[</span><span class=s1>&#39;rx_bytes&#39;</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>            <span class=n>tx_bytes</span> <span class=o>=</span> <span class=n>stats</span><span class=p>[</span><span class=s1>&#39;tx_bytes&#39;</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>            
+</span></span><span class=line><span class=cl>            <span class=c1># 大量データ転送の検知</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=n>rx_bytes</span> <span class=o>&gt;</span> <span class=mi>100</span> <span class=o>*</span> <span class=mi>1024</span> <span class=o>*</span> <span class=mi>1024</span><span class=p>:</span>  <span class=c1># 100MB</span>
+</span></span><span class=line><span class=cl>                <span class=bp>self</span><span class=o>.</span><span class=n>alert_suspicious_network_activity</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>                    <span class=n>container_id</span><span class=p>,</span> <span class=n>interface</span><span class=p>,</span> <span class=s1>&#39;high_inbound&#39;</span><span class=p>,</span> <span class=n>rx_bytes</span>
+</span></span><span class=line><span class=cl>                <span class=p>)</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>alert_high_cpu_usage</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>container_id</span><span class=p>,</span> <span class=n>cpu_usage</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;CPU使用率アラート&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=n>alert_data</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;timestamp&#39;</span><span class=p>:</span> <span class=n>datetime</span><span class=o>.</span><span class=n>now</span><span class=p>()</span><span class=o>.</span><span class=n>isoformat</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;container_id&#39;</span><span class=p>:</span> <span class=n>container_id</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;alert_type&#39;</span><span class=p>:</span> <span class=s1>&#39;high_cpu_usage&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;cpu_percentage&#39;</span><span class=p>:</span> <span class=n>cpu_usage</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;severity&#39;</span><span class=p>:</span> <span class=s1>&#39;warning&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        <span class=c1># 監視システムに送信</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>send_alert</span><span class=p>(</span><span class=n>alert_data</span><span class=p>)</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=3-network-policy設定kubernetes環境>3. Network Policy設定（Kubernetes環境）</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span><span class=lnt>23
+</span><span class=lnt>24
+</span><span class=lnt>25
+</span><span class=lnt>26
+</span><span class=lnt>27
+</span><span class=lnt>28
+</span><span class=lnt>29
+</span><span class=lnt>30
+</span><span class=lnt>31
+</span><span class=lnt>32
+</span><span class=lnt>33
+</span><span class=lnt>34
+</span><span class=lnt>35
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-yaml data-lang=yaml><span class=line><span class=cl><span class=c># network-policy.yaml</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>apiVersion</span><span class=p>:</span><span class=w> </span><span class=l>networking.k8s.io/v1</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>kind</span><span class=p>:</span><span class=w> </span><span class=l>NetworkPolicy</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>metadata</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>secure-app-policy</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>namespace</span><span class=p>:</span><span class=w> </span><span class=l>production</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=nt>spec</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>podSelector</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>matchLabels</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>app</span><span class=p>:</span><span class=w> </span><span class=l>secure-app</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>policyTypes</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=l>Ingress</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=l>Egress</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>ingress</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>from</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=nt>namespaceSelector</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>matchLabels</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>ingress-nginx</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>ports</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=nt>protocol</span><span class=p>:</span><span class=w> </span><span class=l>TCP</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>port</span><span class=p>:</span><span class=w> </span><span class=m>80</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  
+</span></span></span><span class=line><span class=cl><span class=w>  </span><span class=nt>egress</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>to</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=nt>namespaceSelector</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nt>matchLabels</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>          </span><span class=nt>name</span><span class=p>:</span><span class=w> </span><span class=l>database</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>ports</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=nt>protocol</span><span class=p>:</span><span class=w> </span><span class=l>TCP</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>port</span><span class=p>:</span><span class=w> </span><span class=m>5432</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>  </span>- <span class=nt>to</span><span class=p>:</span><span class=w> </span><span class=p>[]</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nt>ports</span><span class=p>:</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span>- <span class=nt>protocol</span><span class=p>:</span><span class=w> </span><span class=l>TCP</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>      </span><span class=nt>port</span><span class=p>:</span><span class=w> </span><span class=m>443</span><span class=w>  </span><span class=c># HTTPS only</span><span class=w>
+</span></span></span></code></pre></td></tr></table></div></div><hr><h2 id=-まとめ運用指針>🎯 まとめ・運用指針</h2><h3 id=2025年docker運用の成功要因>2025年Docker運用の成功要因</h3><p><strong>技術的要因：</strong></p><ol><li><strong>パフォーマンス最適化</strong>: WSL2、ビルド効率化、リソース管理</li><li><strong>包括的監視</strong>: APM統合、ログ集約、メトリクス可視化</li><li><strong>セキュリティ強化</strong>: 多層防御、脆弱性管理、アクセス制御</li><li><strong>運用自動化</strong>: IaC、CI/CD、Auto Scaling</li></ol><p><strong>運用的要因：</strong></p><ol><li><strong>標準化</strong>: Dockerfile、設定ファイルのテンプレート化</li><li><strong>ドキュメント化</strong>: 運用手順、トラブルシューティング</li><li><strong>チーム教育</strong>: Docker基礎、セキュリティ意識</li><li><strong>継続改善</strong>: パフォーマンス測定、フィードバック活用</li></ol><h3 id=今後の技術トレンド>今後の技術トレンド</h3><p><strong>2025年後半の注目技術：</strong></p><ul><li><strong>WebAssembly</strong>: コンテナ代替技術の普及</li><li><strong>Distroless Images</strong>: セキュリティ強化イメージ</li><li><strong>Service Mesh</strong>: マイクロサービス間通信の標準化</li><li><strong>GitOps</strong>: 宣言的インフラ管理の成熟</li></ul><p><strong>長期的展望（2026-2030）：</strong></p><ul><li><strong>サーバーレスコンテナ</strong>: Fargate類似技術の普及</li><li><strong>エッジコンピューティング</strong>: 分散コンテナ実行環境</li><li><strong>AI統合運用</strong>: 異常検知、自動修復の高度化</li><li><strong>量子セキュリティ</strong>: 耐量子暗号によるコンテナ保護</li></ul><hr><p><em>このガイドは2025年9月のDocker・コンテナ技術情報を基に作成されています。最新情報は各公式サイトでご確認ください。</em></p><div class="ad-container ad-briefs_bottom"><a href="//af.moshimo.com/af/c/click?a_id=5207614&p_id=54&pc_id=54&pl_id=1220" rel=nofollow referrerpolicy=no-referrer-when-downgrade attributionsrc><img src=//image.moshimo.com/af-img/0032/000000001220.gif width=468 height=60 style=border:none></a><img src="//i.moshimo.com/af/i/impression?a_id=5207614&p_id=54&pc_id=54&pl_id=1220" width=1 height=1 style=border:none loading=lazy></div><style>.ad-container{margin:16px 0}.ad-placeholder{background:var(--card-background);border:1px dashed var(--card-border-color);color:var(--card-text-color-secondary);border-radius:8px;padding:12px;text-align:center;font-size:.9rem}</style></section><footer class=article-footer><section class=article-tags><a href=/tags/docker/>Docker</a>
+<a href=/tags/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A/>コンテナ</a>
+<a href=/tags/devops/>Devops</a>
+<a href=/tags/%E6%9C%80%E9%81%A9%E5%8C%96/>最適化</a>
+<a href=/tags/%E7%9B%A3%E8%A6%96/>監視</a>
+<a href=/tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3/>セキュリティ</a></section></footer></article><div class=sns-share-section><div class=sns-share-buttons><span class=sns-share-label>この記事をシェア</span><a href="https://x.com/intent/tweet?text=%f0%9f%90%b3%20Docker%e6%9c%80%e9%81%a9%e5%8c%96%e3%83%bb%e9%81%8b%e7%94%a8%e3%82%ac%e3%82%a4%e3%83%89%20-%202025%e5%b9%b4%e5%ae%9f%e8%b7%b5%e7%89%88%0Ahttps%3a%2f%2ffirebird-techtalktech.com%2fpost%2fdocker-optimization-guide-2025%2f%0A&hashtags=Docker%2c%e3%82%b3%e3%83%b3%e3%83%86%e3%83%8a%2cDevOps%2c%e6%9c%80%e9%81%a9%e5%8c%96%2c%e7%9b%a3%e8%a6%96%2c%e3%82%bb%e3%82%ad%e3%83%a5%e3%83%aa%e3%83%86%e3%82%a3" target=_blank rel=noopener class="sns-btn sns-x">X</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2ffirebird-techtalktech.com%2fpost%2fdocker-optimization-guide-2025%2f" target=_blank rel=noopener class="sns-btn sns-fb">Facebook</a>
+<a href=https://b.hatena.ne.jp/entry/https://firebird-techtalktech.com/post/docker-optimization-guide-2025/ target=_blank rel=noopener class="sns-btn sns-hatena">はてブ</a></div><div class=sns-follow-links><span class=sns-share-label>フォロー</span>
+<a href=https://x.com/firebird19245 target=_blank rel=noopener class="sns-btn sns-x">@firebird19245</a></div></div><style>.sns-share-section{margin:30px 0;padding:20px;background:var(--card-background,#f9fafb);border:1px solid var(--card-separator-color,#e5e7eb);border-radius:12px}.sns-share-buttons,.sns-follow-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sns-follow-links{margin-top:12px;padding-top:12px;border-top:1px solid var(--card-separator-color,#e5e7eb)}.sns-share-label{font-size:14px;color:var(--card-text-color-tertiary,#6b7280);font-weight:600;min-width:90px}.sns-btn{display:inline-block;padding:10px 22px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;transition:opacity .2s ease}.sns-btn:hover{opacity:.8}.sns-x{background:#000;color:#fff}.sns-fb{background:#1877f2;color:#fff}.sns-hatena{background:#00a4de;color:#fff}</style><aside class=related-content--wrapper><h2 class=section-title>関連するコンテンツ</h2><div class=related-content><div class="flex article-list--tile"><article><a href=/post/tech-docker-basics/><div class=article-details><h2 class=article-title>Docker入門：コンテナ技術の基礎から実践まで</h2></div></a></article><article><a href=/post/kubernetes-news-digest-202509/><div class=article-details><h2 class=article-title>⚙️ Kubernetes総合ニュースダイジェスト - 2025年9月</h2></div></a></article><article><a href=/post/terraform-curated-guide-2025/><div class=article-details><h2 class=article-title>🏗️ Terraform技術記事まとめ - 2025年厳選コレクション</h2></div></a></article><article><a href=/post/bigquery-performance-improvement-techniques/><div class=article-details><h2 class=article-title>BigQueryのクエリ性能を劇的に改善する4つの最新機能</h2></div></a></article><article><a href=/post/cloud-workstations-github-access-original/><div class=article-details><h2 class=article-title>Cloud WorkstationsからGitHubへの安全なアクセスを実現する - Secure Web Proxyによるリポジトリレベル制御</h2></div></a></article></div></div></aside><footer class=site-footer><section class=copyright>&copy;
+2025 -
+2026 パソコ</section><section class=powerby>技術ネタ、趣味や備忘録などを書いているブログです<br><a href=https://gohugo.io/ target=_blank rel=noopener>Hugo</a> で構築されています。<br>テーマ <b><a href=https://github.com/CaiJimmy/hugo-theme-stack target=_blank rel=noopener data-version=3.30.0>Stack</a></b> は <a href=https://jimmycai.com target=_blank rel=noopener>Jimmy</a> によって設計されています。</section></footer><div class=pswp tabindex=-1 role=dialog aria-hidden=true><div class=pswp__bg></div><div class=pswp__scroll-wrap><div class=pswp__container><div class=pswp__item></div><div class=pswp__item></div><div class=pswp__item></div></div><div class="pswp__ui pswp__ui--hidden"><div class=pswp__top-bar><div class=pswp__counter></div><button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+<button class="pswp__button pswp__button--share" title=Share></button>
+<button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+<button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button><div class=pswp__preloader><div class=pswp__preloader__icn><div class=pswp__preloader__cut><div class=pswp__preloader__donut></div></div></div></div></div><div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap"><div class=pswp__share-tooltip></div></div><button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+</button>
+<button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button><div class=pswp__caption><div class=pswp__caption__center></div></div></div></div></div><script src=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo=" crossorigin=anonymous defer></script><script src=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU=" crossorigin=anonymous defer></script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css crossorigin=anonymous><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css crossorigin=anonymous></main></div><footer class=site-footer><div class=footer-container><div class=footer-content><div class=footer-section><h3 class=footer-title>firebirdテックトーク</h3><p class=footer-description>技術ネタ、趣味や備忘録などを書いているブログです</p><div class=footer-social><a href=https://twitter.com/firebird19245 class=social-link target=_blank title=Twitter rel=me><svg class="icon icon-tabler icon-tabler-brand-twitter" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M22 4.01c-1 .49-1.98.689-3 .99-1.121-1.265-2.783-1.335-4.38-.737S11.977 6.323 12 8v1c-3.245.083-6.135-1.395-8-4 0 0-4.182 7.433 4 11-1.872 1.247-3.739 2.088-6 2 3.308 1.803 6.913 2.423 10.034 1.517 3.58-1.04 6.522-3.723 7.651-7.742a13.84 13.84.0 00.497-3.753C20.18 7.773 21.692 5.25 22 4.009z"/></svg></a></div></div><div class=footer-section><h3 class=footer-title>カテゴリー</h3><ul class=footer-links><li><a href=/categories/%E3%83%9E%E3%82%A4%E3%83%96%E3%83%AD%E3%82%B0/>マイブログ (125)</a></li><li><a href=/categories/%E6%97%85%E8%A1%8C%E8%A8%98/>旅行記 (52)</a></li><li><a href=/categories/%E3%83%84%E3%83%BC%E3%83%AB/>ツール (13)</a></li><li><a href=/categories/technology-strategy/>Technology Strategy (1)</a></li></ul></div><div class=footer-section><h3 class=footer-title>人気タグ</h3><div class=footer-tags><a href=/tags/author-created/ class=tag-link>Author-Created
+<span class=tag-count>131</span>
+</a><a href=/tags/gcp/ class=tag-link>GCP
+<span class=tag-count>29</span>
+</a><a href=/tags/%E6%97%85%E8%A1%8C/ class=tag-link>旅行
+<span class=tag-count>24</span>
+</a><a href=/tags/travel/ class=tag-link>Travel
+<span class=tag-count>22</span>
+</a><a href=/tags/it/ class=tag-link>IT
+<span class=tag-count>18</span>
+</a><a href=/tags/%E6%8A%80%E8%A1%93/ class=tag-link>技術
+<span class=tag-count>18</span>
+</a><a href=/tags/%E6%99%82%E7%B3%BB%E5%88%97/ class=tag-link>時系列
+<span class=tag-count>18</span>
+</a><a href=/tags/%E6%AD%B4%E5%8F%B2/ class=tag-link>歴史
+<span class=tag-count>18</span>
+</a><a href=/tags/ai/ class=tag-link>Ai
+<span class=tag-count>15</span>
+</a><a href=/tags/%E3%83%84%E3%83%BC%E3%83%AB/ class=tag-link>ツール
+<span class=tag-count>13</span></a></div></div><div class=footer-section><h3 class=footer-title>アーカイブ</h3><ul class=footer-links><li><a href=/archives/#2026>2026年 (93)</a></li><li><a href=/archives/#2025>2025年 (90)</a></li><li><a href=/archives/#2024>2024年 (2)</a></li><li><a href=/archives/#0001>0001年 (15)</a></li></ul></div><div class=footer-section><h3 class=footer-title>このサイトについて</h3><ul class=footer-links><li><a href=/about/>サイトについて</a></li><li><a href=/privacy/>プライバシーポリシー</a></li><li><a href=/contact/>お問い合わせ</a></li><li><a href=/sitemap.xml>サイトマップ</a></li><li><a href=/index.xml>RSS（全文）</a></li><li><a href=/rss-x.xml>RSS（SNS用・短文）</a></li></ul></div></div><div class=footer-bottom><div class=footer-affiliate-disclosure><p>当サイトはアフィリエイト広告（Amazonアソシエイト・楽天アフィリエイト含む）を掲載しています。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p></div><div class=footer-copyright><p>&copy; 2026 firebirdテックトーク. All rights reserved.</p></div></div></div></footer><style>.site-footer{background:var(--card-background);border-top:1px solid var(--card-separator-color);margin-top:60px;padding:40px 0 20px}.footer-container{max-width:1200px;margin:0 auto;padding:0 20px}.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}.footer-section{display:flex;flex-direction:column}.footer-title{color:var(--card-text-color-main);font-size:1.1em;font-weight:600;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid var(--accent-color)}.footer-description{color:var(--card-text-color-secondary);line-height:1.6;margin-bottom:20px}.footer-links{list-style:none;padding:0;margin:0}.footer-links li{margin-bottom:8px}.footer-links a{color:var(--card-text-color-secondary);text-decoration:none;font-size:.9em;transition:color .2s}.footer-links a:hover{color:var(--accent-color)}.footer-social{display:flex;gap:12px;flex-wrap:wrap}.social-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--card-separator-color);border-radius:50%;color:var(--card-text-color-secondary);text-decoration:none;transition:all .2s}.social-link:hover{background:var(--accent-color);color:#fff}.footer-tags{display:flex;flex-wrap:wrap;gap:8px}.tag-link{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;background:var(--card-separator-color);border-radius:4px;color:var(--card-text-color-secondary);text-decoration:none;font-size:.8em;transition:all .2s}.tag-link:hover{background:var(--accent-color-light);color:var(--accent-color)}.tag-count{background:var(--accent-color);color:#fff;padding:1px 4px;border-radius:3px;font-size:.7em;font-weight:700}.footer-bottom{padding-top:20px;border-top:1px solid var(--card-separator-color);text-align:center}.footer-copyright{color:var(--card-text-color-tertiary);font-size:.8em}.footer-copyright p{margin:4px 0}.footer-affiliate-disclosure{color:var(--card-text-color-tertiary);font-size:.75em;margin-bottom:8px}.footer-affiliate-disclosure p{margin:0}@media(max-width:768px){.site-footer{padding:30px 0 15px;margin-top:40px}.footer-container{padding:0 15px}.footer-content{grid-template-columns:1fr;gap:30px;margin-bottom:30px}.footer-section{text-align:center}.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}.footer-tags{justify-content:center}.footer-social{justify-content:center}}</style><script src=https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z+KMkF24hUW8WePSA9HM=" crossorigin=anonymous></script><script type=text/javascript src=/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js defer></script><script>(function(){const e=document.createElement("link");e.href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap",e.type="text/css",e.rel="stylesheet",document.head.appendChild(e)})()</script></body></html>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Dbt on firebirdテックトーク</title><link>https://firebird-techtalktech.com/tags/dbt/</link><description>Recent content in Dbt on firebirdテックトーク</description><generator>Hugo -- gohugo.io</generator><language>ja</language><copyright>パソコ</copyright><lastBuildDate>Fri, 25 Dec 2026 17:00:00 +0900</lastBuildDate><atom:link href="https://firebird-techtalktech.com/tags/dbt/index.xml" rel="self" type="application/rss+xml"/><item><title>AIに聞けるデータは「段階」で決める：クラシルのTier制度を読み、dbtで小さく試す</title><link>https://firebird-techtalktech.com/post/ai-ready-data-tier-dbt/</link><pubDate>Fri, 25 Dec 2026 17:00:00 +0900</pubDate><guid>https://firebird-techtalktech.com/post/ai-ready-data-tier-dbt/</guid><description>&lt;p&gt;「先月の売上が落ちた理由を、AIに聞けるようにしてほしい」&lt;/p&gt;
+&lt;p&gt;こう頼まれて、社内のテーブルをすべてAIにつないだとする。似た名前の売上テーブルが5つあり、どれが正しいかは作った人しか知らない。AIはそのうちの1つを選び、もっともらしい答えを返す。間違っていても、聞いた人は気づけない。&lt;/p&gt;</description></item><item><title>dbtの単体テストとチェックを組み合わせて、SQLの正しさとチームのルールを守る</title><link>https://firebird-techtalktech.com/post/dbt-unit-tests-and-checks/</link><pubDate>Wed, 23 Dec 2026 15:00:00 +0900</pubDate><guid>https://firebird-techtalktech.com/post/dbt-unit-tests-and-checks/</guid><description>&lt;p&gt;「このモデル、説明文が空のまま公開されているけど、誰が見るんだっけ？」&lt;/p&gt;
+&lt;p&gt;dbtのプロジェクトが育つと、こうした問題が静かに積み重なる。SQLは動いている。データテストも通っている。それでも品質は少しずつ落ちていく。&lt;/p&gt;</description></item><item><title>ECの売上データをどう組むか：スター・ギャラクシー・Data Vault・ワイドテーブルを同じ題材で比べる</title><link>https://firebird-techtalktech.com/post/ec-sales-data-modeling/</link><pubDate>Wed, 23 Dec 2026 14:00:00 +0900</pubDate><guid>https://firebird-techtalktech.com/post/ec-sales-data-modeling/</guid><description>&lt;p&gt;「EC の売上と代理店の売上、それに広告費。全部まとめて ROI を見たいんだけど、テーブルはどう作ればいい？」&lt;/p&gt;
+&lt;p&gt;データ基盤を作っていると、この手の相談は必ず来る。データソースは揃っている。足りないのは「どう組むか」の答えだ。&lt;/p&gt;</description></item><item><title>AIエージェントに文脈をどう渡すか：dbt Agents Schema と2026年秋の3つの動き</title><link>https://firebird-techtalktech.com/post/ai-agent-context-agents-schema/</link><pubDate>Mon, 14 Sep 2026 14:00:00 +0900</pubDate><guid>https://firebird-techtalktech.com/post/ai-agent-context-agents-schema/</guid><description>&lt;p&gt;「データウェアハウスに AGENTS.md ファイルがあったらどうでしょう？」&lt;/p&gt;
+&lt;p&gt;dbt Labs が2026年8月に公開したニュースレターに、この一文がある。書いたのは同社の Alex Noonan 氏だ。読んだ瞬間に、ここ数年ずっと引っかかっていたものの正体がはっきりした。&lt;/p&gt;</description></item><item><title>🔧 dbt基本機能</title><link>https://firebird-techtalktech.com/post/dbt-basic-feature/</link><pubDate>Tue, 09 Dec 2025 22:39:27 +0900</pubDate><guid>https://firebird-techtalktech.com/post/dbt-basic-feature/</guid><description>&lt;h2 id="-概要"&gt;📋 概要
+&lt;/h2&gt;&lt;p&gt;dbtに関する基本機能をまとめました。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;🧰 &lt;strong&gt;基本機能の概要&lt;/strong&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;🧭 &lt;strong&gt;主要なコマンド&lt;/strong&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;📝 &lt;strong&gt;開発時によく使うTips&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;を整理して紹介します👇&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="-dbt-の基本機能"&gt;🧰 dbt の基本機能
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;機能名&lt;/th&gt;
+&lt;th&gt;説明&lt;/th&gt;
+&lt;th&gt;例&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;モデル（Models）&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;SQLファイルで変換ロジックを定義し、&lt;code&gt;dbt run&lt;/code&gt; で実行してテーブル/ビューを作成&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;models/orders.sql&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;マクロ（Macros）&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Jinjaテンプレートで共通処理を部品化&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;{{ my_macro('arg') }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;テスト（Tests）&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;データの品質チェック。&lt;code&gt;not_null&lt;/code&gt; や &lt;code&gt;unique&lt;/code&gt; などの汎用テストのほか、自作テストも可能&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;dbt test&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ドキュメント生成&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;モデルやカラムの説明・依存関係グラフを自動生成&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;dbt docs generate&lt;/code&gt; / &lt;code&gt;dbt docs serve&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;依存関係管理&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;ref()&lt;/code&gt; でモデル間の依存関係を明示化&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;SELECT * FROM {{ ref('orders') }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;環境管理&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;profiles.yml&lt;/code&gt; で接続先（BigQuery, Snowflake, Redshiftなど）を管理&lt;/td&gt;
+&lt;td&gt;開発・本番の切り替えが容易&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;スナップショット&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;過去データの履歴管理（SCD2対応）&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;dbt snapshot&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;ソース（Sources）&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;元データテーブルを明示的に定義&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;{{ source('raw', 'customers') }}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="-よく使う-dbt-コマンド"&gt;🧭 よく使う dbt コマンド
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;コマンド&lt;/th&gt;
+&lt;th&gt;内容&lt;/th&gt;
+&lt;th&gt;よく使う場面&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt debug&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;接続確認・環境チェック&lt;/td&gt;
+&lt;td&gt;初回セットアップ時&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt run&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;モデルを実行してテーブル/ビューを生成&lt;/td&gt;
+&lt;td&gt;本番・開発実行&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt run --select model_name&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;特定モデルだけ実行&lt;/td&gt;
+&lt;td&gt;部分的な再実行&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt test&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;定義済みのテストを実行&lt;/td&gt;
+&lt;td&gt;品質チェック&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt build&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;run + test + snapshot + seed&lt;/code&gt; をまとめて実行&lt;/td&gt;
+&lt;td&gt;本番リリース時&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt docs generate&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;ドキュメントを生成&lt;/td&gt;
+&lt;td&gt;グラフやモデル説明作成&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt docs serve&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;ローカルでドキュメントをWeb表示&lt;/td&gt;
+&lt;td&gt;依存関係の可視化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt seed&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;CSVからテーブルを作成&lt;/td&gt;
+&lt;td&gt;マスタデータの取り込み&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt snapshot&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;スナップショット実行&lt;/td&gt;
+&lt;td&gt;履歴管理&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt clean&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;キャッシュなどの不要ファイル削除&lt;/td&gt;
+&lt;td&gt;環境リセット&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;dbt deps&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;外部パッケージのインストール&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;packages.yml&lt;/code&gt; 変更時&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id="-開発でよく使う-tips"&gt;📝 開発でよく使う Tips
+&lt;/h2&gt;&lt;h3 id="1-モデルの依存関係を明示する"&gt;1. モデルの依存関係を明示する
+&lt;/h3&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sql" data-lang="sql"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;-- models/customer_orders.sql
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;SELECT&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;FROM&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;{{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;ref&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;orders&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;}}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;o&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;JOIN&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;{{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;ref&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;customers&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;}}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;c&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;ON&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;o&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;customer_id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;c&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;👉 &lt;code&gt;ref&lt;/code&gt; を使うことで、依存順に自動で実行されるようになります。&lt;/p&gt;</description></item><item><title>dbt運用トラブルあるある9選！</title><link>https://firebird-techtalktech.com/post/dbt-operational-troubleshoot-guide/</link><pubDate>Fri, 31 Oct 2025 00:00:00 +0000</pubDate><guid>https://firebird-techtalktech.com/post/dbt-operational-troubleshoot-guide/</guid><description>&lt;h1 id="-dbt運用トラブルあるある9選ムダな残業を減らす対策ガイド"&gt;🚀 dbt運用トラブルあるある9選！ムダな残業を減らす対策ガイド
+&lt;/h1&gt;&lt;p&gt;このガイドは、dbt（データビルドツール）をいじっていると、&lt;strong&gt;「あー、またやっちゃった！」&lt;/strong&gt; となりがちな&lt;strong&gt;9つの困った事例&lt;/strong&gt;と、その&lt;strong&gt;具体的な避け方・直し方&lt;/strong&gt;をまとめた、超実用的なマニュアルです。&lt;/p&gt;</description></item><item><title>🔧 dbt技術記事まとめ - 2025-10-16</title><link>https://firebird-techtalktech.com/post/dbt-digest-2025-10-16/</link><pubDate>Thu, 16 Oct 2025 22:39:27 +0900</pubDate><guid>https://firebird-techtalktech.com/post/dbt-digest-2025-10-16/</guid><description>&lt;h2 id="-概要"&gt;📋 概要
+&lt;/h2&gt;&lt;p&gt;dbtに関する最新技術記事を収集しました。Qiita、dev.to、技術ブログRSSから&lt;strong&gt;2件&lt;/strong&gt;の記事をピックアップしています。&lt;/p&gt;
+&lt;h3 id="-収集統計"&gt;📊 収集統計
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Qiita記事&lt;/strong&gt;: 2件&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;dev.to記事&lt;/strong&gt;: 0件&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RSS記事&lt;/strong&gt;: 0件&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;収集日&lt;/strong&gt;: 2025-10-16&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id="-qiita記事日本語"&gt;🇯🇵 Qiita記事（日本語）
+&lt;/h2&gt;&lt;h3 id="1-dbtとは"&gt;1. &lt;a class="link" href="https://qiita.com/justNOZA/items/8ff69f2e40a828741d49" target="_blank" rel="noopener"
+&gt;DBTとは？&lt;/a&gt;
+&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;著者&lt;/strong&gt;: justNOZA | &lt;strong&gt;統計&lt;/strong&gt;: 👍 0&lt;/p&gt;</description></item><item><title>🚀 dbt (Data Build Tool) 2025年動向：AI時代のデータエンジニアリング革命</title><link>https://firebird-techtalktech.com/post/dbt-data-engineering-trends-2025/</link><pubDate>Tue, 23 Sep 2025 14:00:00 +0900</pubDate><guid>https://firebird-techtalktech.com/post/dbt-data-engineering-trends-2025/</guid><description>&lt;img src="https://firebird-techtalktech.com/images/tech/dbt-2025-trends.jpg" alt="Featured image of post 🚀 dbt (Data Build Tool) 2025年動向：AI時代のデータエンジニアリング革命" /&gt;&lt;h2 id="-概要"&gt;📋 概要
+&lt;/h2&gt;&lt;p&gt;データエンジニアリング界隈で注目を集める**dbt (Data Build Tool)**が、2025年にさらなる進化を遂げています。AI時代におけるデータ基盤の重要性が高まる中、dbtがどのような新機能とトレンドを提示しているか、日本での導入事例とベストプラクティスを交えて解説します。&lt;/p&gt;</description></item></channel></rss>
